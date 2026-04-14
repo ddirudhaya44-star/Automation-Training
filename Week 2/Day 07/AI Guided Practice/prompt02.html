@@ -1,0 +1,85 @@
+# "Give me one stable selector and one fragile selector for the same element. Explain what makes one better than the other."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 02 · Stable vs Fragile Selectors</title>
+</head>
+<body>
+
+  <h1>Prompt 02 · Stable vs Fragile Selectors</h1>
+  <p><strong>Prompt:</strong> "Give me one stable selector and one fragile selector for the same element. Explain what makes one better than the other."</p>
+
+  <hr>
+
+  <h2>The Element</h2>
+  <p>A checkout button on an e-commerce page:</p>
+
+  <pre><code>&lt;button
+  class="btn btn-success btn-lg w-100 mt-3"
+  data-test-id="checkout-button"
+  type="submit"&gt;
+  Proceed to Checkout
+&lt;/button&gt;</code></pre>
+
+  <hr>
+
+  <h2>Two Ways to Select It</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Selector</th>
+        <th>What It Targets</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>✅ Stable</td>
+        <td><code>[data-test-id="checkout-button"]</code></td>
+        <td>The element whose <code>data-test-id</code> attribute is exactly <code>checkout-button</code></td>
+      </tr>
+      <tr>
+        <td>❌ Fragile</td>
+        <td><code>.btn.btn-success.btn-lg.w-100.mt-3</code></td>
+        <td>Any element that has all five of these CSS classes at once</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Why the Stable One Wins</h2>
+
+  <h3>The stable selector: <code>[data-test-id="checkout-button"]</code></h3>
+  <ul>
+    <li><code>data-test-id</code> was added by a developer specifically for testing — it has no other job</li>
+    <li>It never gets touched when a designer reskins the page</li>
+    <li>It never gets touched when spacing utilities change</li>
+    <li>It reads clearly: "the checkout button"</li>
+    <li>It will only break if someone deliberately removes the attribute</li>
+  </ul>
+
+  <h3>The fragile selector: <code>.btn.btn-success.btn-lg.w-100.mt-3</code></h3>
+  <ul>
+    <li>Every single class here describes appearance or layout — none describe purpose</li>
+    <li>A designer changing the button from green to blue removes <code>btn-success</code> and adds <code>btn-warning</code> — selector breaks</li>
+    <li>A spacing change removes <code>mt-3</code> — selector breaks</li>
+    <li>A responsive layout change removes <code>w-100</code> — selector breaks</li>
+    <li>The test fails even though the button still exists and still works</li>
+  </ul>
+
+  <hr>
+
+  <h2>The Rule</h2>
+  <p>Ask yourself: <em>"Does this attribute describe what the element IS or what it LOOKS LIKE?"</em></p>
+  <ul>
+    <li>What it IS → likely stable (<code>data-test-id</code>, <code>aria-label</code>, <code>name</code>, meaningful <code>id</code>)</li>
+    <li>What it LOOKS LIKE → likely fragile (<code>class</code> names from CSS frameworks, state classes like <code>active</code>)</li>
+  </ul>
+
+</body>
+</html>

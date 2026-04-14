@@ -1,0 +1,97 @@
+# "Simplify this CSS selector without making it too broad: body > div.app > main.content > section.products > div.grid > div.card > button.buy."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 03 · Simplifying a Bloated Selector</title>
+</head>
+<body>
+
+  <h1>Prompt 03 · Simplifying a Bloated Selector</h1>
+  <p><strong>Prompt:</strong> "Simplify this CSS selector without making it too broad: <code>body &gt; div.app &gt; main.content &gt; section.products &gt; div.grid &gt; div.card &gt; button.buy</code>."</p>
+
+  <hr>
+
+  <h2>The Original Selector</h2>
+  <pre><code>body &gt; div.app &gt; main.content &gt; section.products &gt; div.grid &gt; div.card &gt; button.buy</code></pre>
+
+  <p>This selector is 7 levels deep using direct child combinators. Every single level is a dependency — change any wrapper, and it breaks.</p>
+
+  <hr>
+
+  <h2>Step-by-Step Simplification</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Selector</th>
+        <th>What Changed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Original</td>
+        <td><code>body &gt; div.app &gt; main.content &gt; section.products &gt; div.grid &gt; div.card &gt; button.buy</code></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>Step 1</td>
+        <td><code>section.products &gt; div.grid &gt; div.card &gt; button.buy</code></td>
+        <td>Dropped <code>body &gt; div.app &gt; main.content</code>. These outer wrappers add no uniqueness — there's only one <code>section.products</code> on the page.</td>
+      </tr>
+      <tr>
+        <td>Step 2</td>
+        <td><code>section.products button.buy</code></td>
+        <td>Replaced the rigid <code>&gt;</code> chain with a looser descendant. The button is inside the products section — the intermediate <code>div.grid</code> and <code>div.card</code> wrappers are irrelevant.</td>
+      </tr>
+      <tr>
+        <td>Step 3</td>
+        <td><code>.products button.buy</code></td>
+        <td>Dropped the <code>section</code> tag — the class alone identifies it. Less fragile if the element type changes.</td>
+      </tr>
+      <tr>
+        <td>Best (if possible)</td>
+        <td><code>[data-test-id="add-to-cart"]</code></td>
+        <td>If the button has a test attribute, use it. No context needed — it's already unique by design.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Live HTML</h2>
+
+  <div class="app">
+    <main class="content">
+      <section class="products">
+        <div class="grid">
+          <div class="card">
+            <p>Running Shoe Pro</p>
+            <button class="buy" data-test-id="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <hr>
+
+  <h2>Selector Quality Ladder</h2>
+  <ol>
+    <li><code>[data-test-id="add-to-cart"]</code> — purpose-built, no context needed</li>
+    <li><code>.products button.buy</code> — scoped to the right section, readable</li>
+    <li><code>button.buy</code> — fine if there's only one buy button on the page</li>
+    <li><code>button</code> — too broad, matches every button</li>
+    <li><code>body &gt; div.app &gt; ... &gt; button.buy</code> — too rigid, breaks on any layout change</li>
+  </ol>
+
+  <hr>
+
+  <h2>The Principle</h2>
+  <p>Keep the selector <strong>as short as it needs to be</strong> to return exactly one element. Every extra level is a potential point of failure.</p>
+
+</body>
+</html>

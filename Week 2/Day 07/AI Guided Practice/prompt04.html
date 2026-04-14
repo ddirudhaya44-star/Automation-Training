@@ -1,0 +1,125 @@
+# "Show me 5 common mistakes when writing CSS selectors for tests."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 04 · 5 Common CSS Selector Mistakes</title>
+</head>
+<body>
+
+  <h1>Prompt 04 · 5 Common CSS Selector Mistakes</h1>
+  <p><strong>Prompt:</strong> "Show me 5 common mistakes when writing CSS selectors for tests."</p>
+
+  <hr>
+
+  <!-- ===== MISTAKE 1 ===== -->
+  <h2>Mistake 1 · Using Only Style Classes</h2>
+
+  <h3>The bad selector</h3>
+  <pre><code>.btn.btn-primary.btn-lg.mt-4</code></pre>
+
+  <h3>Why it breaks</h3>
+  <p>Every class here is a styling or spacing utility. A designer can rename <code>btn-primary</code> to <code>btn-blue</code> or remove <code>mt-4</code> for layout reasons. The element still exists and works — your test fails anyway.</p>
+
+  <h3>Fix it</h3>
+  <pre><code>[data-test-id="submit-btn"]
+/* or */
+button[aria-label="Submit order"]</code></pre>
+
+  <hr>
+
+  <!-- ===== MISTAKE 2 ===== -->
+  <h2>Mistake 2 · Deep Structural Chains</h2>
+
+  <h3>The bad selector</h3>
+  <pre><code>div &gt; div &gt; div &gt; button</code></pre>
+
+  <h3>Why it breaks</h3>
+  <p>This says nothing about <em>what</em> the button is. It describes pure structure. Add one wrapper div anywhere in the chain and the selector finds nothing. There are also usually many buttons that match a vague structural path.</p>
+
+  <h3>Fix it</h3>
+  <pre><code>button[type="submit"]
+/* or scope it to a known parent */
+form[data-type="checkout"] button[type="submit"]</code></pre>
+
+  <hr>
+
+  <!-- ===== MISTAKE 3 ===== -->
+  <h2>Mistake 3 · Auto-Generated IDs</h2>
+
+  <h3>The bad selector</h3>
+  <pre><code>#ember-1234
+#react-select-3-input</code></pre>
+
+  <h3>Why it breaks</h3>
+  <p>Frameworks like Ember and React generate these IDs dynamically. The number changes on every page load, every build, or every time the component mounts. A selector that was correct this morning may match nothing by this afternoon.</p>
+
+  <h3>How to spot them</h3>
+  <ul>
+    <li>IDs with numbers like <code>ember-1234</code> or <code>select-3</code></li>
+    <li>IDs starting with framework names: <code>react-</code>, <code>ember-</code>, <code>vue-</code></li>
+    <li>IDs that look different every time you inspect the page</li>
+  </ul>
+
+  <h3>Fix it</h3>
+  <p>Ask the developer to add a <code>data-test-id</code>. That's the only real solution — there is no stable CSS selector for a truly dynamic ID.</p>
+
+  <hr>
+
+  <!-- ===== MISTAKE 4 ===== -->
+  <h2>Mistake 4 · nth-child and Position-Based Selectors</h2>
+
+  <h3>The bad selector</h3>
+  <pre><code>body &gt; div:nth-child(3) &gt; form
+ul li:nth-child(2)</code></pre>
+
+  <h3>Why it breaks</h3>
+  <p>Position-based selectors depend on element order. If a new banner or alert is added above the form, it becomes <code>:nth-child(4)</code>. If a new menu item is added, your target shifts to <code>:nth-child(3)</code>. Order changes constantly.</p>
+
+  <h3>Fix it</h3>
+  <pre><code>form[action="/login"]
+nav a[href="/products"]</code></pre>
+
+  <hr>
+
+  <!-- ===== MISTAKE 5 ===== -->
+  <h2>Mistake 5 · Overly Broad Attribute Matchers</h2>
+
+  <h3>The bad selector</h3>
+  <pre><code>[class*="sub"]
+[id*="btn"]</code></pre>
+
+  <h3>Why it breaks</h3>
+  <p>The <code>*=</code> "contains" matcher is too loose. <code>[class*="sub"]</code> matches <code>submit</code>, <code>subscribe</code>, <code>subtitle</code>, <code>subheading</code>, and anything else containing "sub". You end up with many unexpected matches.</p>
+
+  <h3>Fix it</h3>
+  <pre><code>/* Use exact match */
+[data-test-id="subscribe-btn"]
+
+/* Or starts-with if the suffix varies but the prefix is stable */
+[data-test-id^="product-card-"]</code></pre>
+
+  <hr>
+
+  <h2>Summary Table</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Mistake</th>
+        <th>Root Cause</th>
+        <th>Quick Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Style classes only</td><td>Classes change with design</td><td>Use data-test-id or aria-label</td></tr>
+      <tr><td>Deep structural chains</td><td>No meaning, breaks on layout changes</td><td>Scope to a named parent + stable attribute</td></tr>
+      <tr><td>Auto-generated IDs</td><td>Changes every load</td><td>Ask dev to add data-test-id</td></tr>
+      <tr><td>nth-child / position</td><td>Order changes constantly</td><td>Use attributes, not position</td></tr>
+      <tr><td>Overly broad *= matcher</td><td>Matches unintended elements</td><td>Use exact = or scoped prefix ^=</td></tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

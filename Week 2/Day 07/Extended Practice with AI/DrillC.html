@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill C · Real Page Testing</title>
+</head>
+<body>
+
+  <h1>Drill C · Real Page Testing</h1>
+  <p><strong>Duration:</strong> ~30 minutes</p>
+  <p>This drill is done in your browser. Open a real public website, inspect 5 elements, write a CSS selector for each, and test them in the Console using <code>$$(...)</code>. The goal is to get exactly 1 match for each.</p>
+
+  <hr>
+
+  <h2>Step-by-Step</h2>
+  <ol>
+    <li>Open one of these sites in a new tab:
+      <ul>
+        <li><a href="https://www.wikipedia.org" target="_blank">wikipedia.org</a></li>
+        <li><a href="https://news.ycombinator.com" target="_blank">news.ycombinator.com</a></li>
+        <li><a href="https://www.bbc.com" target="_blank">bbc.com</a></li>
+      </ul>
+    </li>
+    <li>Right-click any element on the page → <strong>Inspect</strong></li>
+    <li>In the Elements panel, read the element's tag, id, class, and any other attributes</li>
+    <li>Write a CSS selector for that element — aim for something short and stable</li>
+    <li>Open the <strong>Console</strong> tab and type <code>$$('your-selector-here')</code></li>
+    <li>Check the result:
+      <ul>
+        <li><strong>1 element</strong> — good, you are done</li>
+        <li><strong>0 elements</strong> — your selector is wrong; check spelling and attribute values</li>
+        <li><strong>Many elements</strong> — too broad; add more context or a more specific attribute</li>
+      </ul>
+    </li>
+    <li>Repeat for 5 different elements</li>
+  </ol>
+
+  <hr>
+
+  <h2>What to Target</h2>
+  <p>Pick a variety — do not inspect 5 plain paragraphs. Try to include:</p>
+  <ul>
+    <li>A navigation link</li>
+    <li>A search input</li>
+    <li>A heading (h1 or h2)</li>
+    <li>A button or submit element</li>
+    <li>An image with an alt attribute</li>
+  </ul>
+
+  <hr>
+
+  <h2>Notes Table — Fill In as You Go</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Element Inspected</th>
+        <th>Tag</th>
+        <th>Best Attribute Available</th>
+        <th>CSS Selector You Wrote</th>
+        <th>$$() Count</th>
+        <th>Stable?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Reflection Questions</h2>
+  <ol>
+    <li>Did any element have no good attributes at all? What would you ask a developer to add?</li>
+    <li>Did any selector match more than you expected? Why was it too broad?</li>
+    <li>Were there any auto-generated IDs or hashed class names? How did you work around them?</li>
+    <li>Which of your 5 selectors are you most confident would survive a redesign? Why?</li>
+  </ol>
+
+</body>
+</html>

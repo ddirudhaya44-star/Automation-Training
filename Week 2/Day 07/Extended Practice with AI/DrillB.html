@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill B · The Specificity Game</title>
+</head>
+<body>
+
+  <h1>Drill B · The Specificity Game</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>10 CSS selectors are listed below. Try to rank them from <strong>most specific</strong> to <strong>least specific</strong> yourself before reading the answers. Specificity determines which style wins when two rules conflict — and it also tells you how narrowly a selector targets elements.</p>
+
+  <hr>
+
+  <h2>The 10 Selectors — Guess the Order First</h2>
+  <ol>
+    <li><code>button</code></li>
+    <li><code>.btn</code></li>
+    <li><code>#submit-btn</code></li>
+    <li><code>input[type="email"]</code></li>
+    <li><code>form .btn</code></li>
+    <li><code>form#login-form input[name="email"]</code></li>
+    <li><code>div &gt; p</code></li>
+    <li><code>.card .card-body .card-title</code></li>
+    <li><code>nav ul li a</code></li>
+    <li><code>#header .nav a.active</code></li>
+  </ol>
+
+  <hr>
+
+  <h2>How Specificity is Calculated</h2>
+  <p>Specificity is scored as three numbers: <strong>(IDs, Classes+Attributes, Tags)</strong></p>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Part</th>
+        <th>Counts as</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ID selector <code>#id</code></td><td>1 ID</td><td>(1,0,0)</td></tr>
+      <tr><td>Class <code>.class</code>, attribute <code>[attr]</code>, pseudo-class <code>:hover</code></td><td>1 Class</td><td>(0,1,0)</td></tr>
+      <tr><td>Tag <code>div</code>, <code>input</code>, pseudo-element <code>::before</code></td><td>1 Tag</td><td>(0,0,1)</td></tr>
+    </tbody>
+  </table>
+  <p>Compare left to right: more IDs wins. If tied, more classes wins. If still tied, more tags wins.</p>
+
+  <hr>
+
+  <h2>Answers — Ranked Most to Least Specific</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Selector</th>
+        <th>Score (ID, Class, Tag)</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>#header .nav a.active</code></td>
+        <td>(1, 2, 1)</td>
+        <td>1 ID + 2 classes (including <code>.active</code> on <code>a</code>) + 1 tag. Highest because of the ID.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>form#login-form input[name="email"]</code></td>
+        <td>(1, 1, 2)</td>
+        <td>1 ID + 1 attribute selector + 2 tags. Still high due to the ID.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>#submit-btn</code></td>
+        <td>(1, 0, 0)</td>
+        <td>Just 1 ID, but IDs always beat classes and tags.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>.card .card-body .card-title</code></td>
+        <td>(0, 3, 0)</td>
+        <td>3 classes — highest class count in this list.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>form .btn</code></td>
+        <td>(0, 1, 1)</td>
+        <td>1 class + 1 tag.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>input[type="email"]</code></td>
+        <td>(0, 1, 1)</td>
+        <td>1 attribute selector + 1 tag. Same score as <code>form .btn</code> — order in source would decide a tie.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><code>.btn</code></td>
+        <td>(0, 1, 0)</td>
+        <td>1 class only.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><code>nav ul li a</code></td>
+        <td>(0, 0, 4)</td>
+        <td>4 tags — most tags in the list, but tags have the lowest weight.</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><code>div &gt; p</code></td>
+        <td>(0, 0, 2)</td>
+        <td>2 tags.</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><code>button</code></td>
+        <td>(0, 0, 1)</td>
+        <td>1 tag — least specific of all.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>What This Means for Test Selectors</h2>
+  <ul>
+    <li>Higher specificity does NOT mean better for testing — it often means more fragile</li>
+    <li><code>#submit-btn</code> has high specificity AND is a good locator — because the ID is meaningful and stable</li>
+    <li><code>#header .nav a.active</code> has the highest specificity here but is fragile — <code>.active</code> is a state class that disappears when you navigate away</li>
+    <li>The goal for test selectors is <strong>stable</strong>, not necessarily <strong>specific</strong></li>
+    <li>A single <code>[data-test-id="submit"]</code> (score: 0,1,0) beats a 7-level chain in real-world reliability</li>
+  </ul>
+
+</body>
+</html>

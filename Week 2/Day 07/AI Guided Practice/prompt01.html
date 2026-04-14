@@ -1,0 +1,96 @@
+# "Explain these CSS selectors in plain English: #search, .btn-primary, input[name='email'], nav > ul > li, form[data-type='login'] button[type='submit']."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 01 · CSS Selectors in Plain English</title>
+</head>
+<body>
+
+  <h1>Prompt 01 · CSS Selectors in Plain English</h1>
+  <p><strong>Prompt:</strong> "Explain these CSS selectors in plain English: <code>#search</code>, <code>.btn-primary</code>, <code>input[name='email']</code>, <code>nav &gt; ul &gt; li</code>, <code>form[data-type='login'] button[type='submit']</code>."</p>
+
+  <hr>
+
+  <h2>The Selectors Explained</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Selector</th>
+        <th>Plain English</th>
+        <th>Notes for Testing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>#search</code></td>
+        <td>The element whose <code>id</code> is exactly <code>search</code>.</td>
+        <td>IDs should be unique on a page. If meaningful and not auto-generated, this is a reliable locator.</td>
+      </tr>
+      <tr>
+        <td><code>.btn-primary</code></td>
+        <td>Any element that has <code>btn-primary</code> in its class list.</td>
+        <td>Styling class — fragile. A designer can rename it without touching functionality. Often matches many elements.</td>
+      </tr>
+      <tr>
+        <td><code>input[name='email']</code></td>
+        <td>Any <code>&lt;input&gt;</code> element whose <code>name</code> attribute is exactly <code>email</code>.</td>
+        <td>Good choice. The <code>name</code> attribute is tied to form submission logic — developers rarely change it.</td>
+      </tr>
+      <tr>
+        <td><code>nav &gt; ul &gt; li</code></td>
+        <td>A <code>&lt;li&gt;</code> that is a <em>direct child</em> of a <code>&lt;ul&gt;</code>, which is itself a <em>direct child</em> of a <code>&lt;nav&gt;</code>.</td>
+        <td>Structure-based. The <code>&gt;</code> means direct child only — if a wrapper div is added between any of these, the selector breaks.</td>
+      </tr>
+      <tr>
+        <td><code>form[data-type='login'] button[type='submit']</code></td>
+        <td>A <code>&lt;button&gt;</code> with <code>type="submit"</code> that lives anywhere inside a <code>&lt;form&gt;</code> whose <code>data-type</code> attribute is <code>login</code>.</td>
+        <td>Good balance of context and specificity. Scoped to the login form, not the whole page. The <code>data-type</code> attribute is stable if it was added intentionally.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Live Examples</h2>
+  <p>These elements match each selector above:</p>
+
+  <input type="text" id="search" placeholder="Search..." />
+  <br><br>
+
+  <button class="btn-primary">Save Changes</button>
+  <br><br>
+
+  <input type="email" name="email" placeholder="Enter email" />
+  <br><br>
+
+  <nav>
+    <ul>
+      <li>Home</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+
+  <form data-type="login">
+    <input type="text" name="username" placeholder="Username" /><br><br>
+    <input type="password" name="password" placeholder="Password" /><br><br>
+    <button type="submit">Log In</button>
+  </form>
+
+  <hr>
+
+  <h2>Quick Rule</h2>
+  <ul>
+    <li><code>#id</code> — pinpoints one element by name</li>
+    <li><code>.class</code> — groups elements visually; often fragile for tests</li>
+    <li><code>[attr="value"]</code> — targets by behaviour attribute; often stable</li>
+    <li><code>A &gt; B</code> — requires exact parent-child structure; breaks if layout changes</li>
+    <li><code>A B</code> — finds B anywhere inside A; more flexible but less precise</li>
+  </ul>
+
+</body>
+</html>
