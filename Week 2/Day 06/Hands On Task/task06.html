@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 06 · DevTools Inspection Practice</title>
+</head>
+<body>
+
+  <h1>Task 06 · DevTools Inspection Practice</h1>
+  <p>This task is hands-on and done in your browser — no code to write. Follow the steps below.</p>
+
+  <hr>
+
+  <h2>What To Do</h2>
+  <ol>
+    <li>Open any public website — try one of these:
+      <ul>
+        <li><a href="https://www.wikipedia.org" target="_blank">wikipedia.org</a></li>
+        <li><a href="https://news.ycombinator.com" target="_blank">news.ycombinator.com</a></li>
+        <li><a href="https://www.bbc.com" target="_blank">bbc.com</a></li>
+      </ul>
+    </li>
+    <li>Right-click on any element (a heading, a link, a button)</li>
+    <li>Click <strong>Inspect</strong> (or <strong>Inspect Element</strong>)</li>
+    <li>The DevTools panel opens — you are now looking at the live HTML of the page</li>
+    <li>Hover over elements in the HTML panel — the browser highlights them on the page</li>
+    <li>Click the triangle arrows to expand and collapse nested elements</li>
+    <li>Try to find the following for any element you pick:
+      <ul>
+        <li>What is the <strong>tag</strong>? (div, button, a, input...)</li>
+        <li>Does it have an <strong>id</strong>?</li>
+        <li>Does it have a <strong>class</strong>? Is it meaningful or generic?</li>
+        <li>Does it have a <strong>data-*</strong> attribute?</li>
+        <li>Does it have an <strong>aria-label</strong>?</li>
+        <li>What is its <strong>parent element</strong>?</li>
+      </ul>
+    </li>
+  </ol>
+
+  <hr>
+
+  <h2>What To Notice</h2>
+  <ul>
+    <li>Real pages are messy — lots of divs and spans with no meaning</li>
+    <li>Modern frameworks (React, Vue) often generate class names with hashes — those are fragile</li>
+    <li>Well-maintained sites add <code>data-test-id</code> or <code>aria-label</code> — look for them</li>
+    <li>The deeper you go in the tree, the harder it is to write stable locators</li>
+  </ul>
+
+  <hr>
+
+  <h2>Notes (fill in while you explore)</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Website</th>
+        <th>Element Inspected</th>
+        <th>Tag</th>
+        <th>Best Locator Available</th>
+        <th>Stable?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Write a 15-line HTML form for a fake registration page. Each field should use a different attribute strategy for testability (id, name, class, data-test-id, aria-label, none). After the form, write a table reviewing the testability of each field from easiest to hardest to target with AI locators.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill D · Build Your Own HTML</title>
+</head>
+<body>
+
+  <h1>Drill D · Build Your Own HTML</h1>
+  <p><strong>Duration:</strong> ~25 minutes</p>
+  <p>A 15-line registration form using every attribute strategy covered in Day 06. Each field is reviewed for testability.</p>
+
+  <hr>
+
+  <h2>The Registration Form</h2>
+
+  <form id="registration-form" data-test-id="registration-form">
+
+    <!-- Strategy: id + name -->
+    <label for="full-name">Full Name</label>
+    <input type="text" id="full-name" name="full_name"><br><br>
+
+    <!-- Strategy: aria-label + name -->
+    <input type="email" name="email" aria-label="Email address"><br><br>
+
+    <!-- Strategy: data-test-id -->
+    <input type="password" data-test-id="password-input" placeholder="Password"><br><br>
+
+    <!-- Strategy: data-qa (QA-specific attribute) -->
+    <input type="date" data-qa="dob-field" aria-label="Date of birth"><br><br>
+
+    <!-- Strategy: class (specific, semantic) -->
+    <input type="tel" class="phone-number-input" name="phone"><br><br>
+
+    <!-- Strategy: none (fragile — intentional example) -->
+    <input type="text" placeholder="Referral code"><br><br>
+
+    <!-- Submit: data-test-id + aria-label -->
+    <button type="submit" data-test-id="register-btn" aria-label="Submit registration form">Register</button>
+
+  </form>

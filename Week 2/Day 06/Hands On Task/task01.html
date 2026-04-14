@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 01 · HTML Form · 6 Attribute Strategies</title>
+</head>
+<body>
+
+  <h1>Registration Form</h1>
+  <p>Each field uses a different attribute strategy for locator targeting.</p>
+
+  <form>
+
+    <!-- Strategy 1: id -->
+    <label for="username">Username</label><br>
+    <input type="text" id="username"><br><br>
+
+    <!-- Strategy 2: name -->
+    <label for="email">Email</label><br>
+    <input type="email" name="email"><br><br>
+
+    <!-- Strategy 3: class -->
+    <label>Phone</label><br>
+    <input type="tel" class="phone-input"><br><br>
+
+    <!-- Strategy 4: data-test-id -->
+    <label>Date of Birth</label><br>
+    <input type="date" data-test-id="dob-input"><br><br>
+
+    <!-- Strategy 5: aria-label -->
+    <input type="text" aria-label="City"><br><br>
+
+    <!-- Strategy 6: none (no useful attribute) -->
+    <input type="text" placeholder="Enter your country"><br><br>
+
+    <button type="submit">Register</button>
+
+  </form>
+
+</body>
+</html>

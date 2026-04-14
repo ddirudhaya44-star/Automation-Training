@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 03 · AI Critique of Locator Picks</title>
+</head>
+<body>
+
+  <h1>Task 03 · AI Critique of Locator Picks</h1>
+  <p>Below is a field-by-field critique of the locator choices made in Task 02.</p>
+
+  <hr>
+
+  <h2>✅ Username → <code>id="username"</code></h2>
+  <p><strong>Verdict: Correct.</strong> A meaningful, manually written id like "username" is one of the best locators available. It's unique on the page and not auto-generated. Well chosen.</p>
+
+  <h2>✅ Email → <code>name="email"</code></h2>
+  <p><strong>Verdict: Correct.</strong> The name attribute is tightly coupled to form submission logic — if a developer changes it, the form breaks. That makes it very stable for test locators on input fields.</p>
+
+  <h2>⚠️ Phone → <code>class="phone-input"</code></h2>
+  <p><strong>Verdict: Acceptable but risky.</strong> "phone-input" is specific enough to be usable here. However, classes are primarily for styling. A future CSS refactor could rename or remove this class. The pick is defensible but you should flag it — ideally the developer would add a <code>data-test-id</code> or <code>aria-label</code> to this field.</p>
+
+  <h2>✅ Date of Birth → <code>data-test-id="dob-input"</code></h2>
+  <p><strong>Verdict: Best possible pick.</strong> <code>data-*</code> attributes added specifically for testing are the gold standard. No styling or layout reason to change them. Always prefer these when available.</p>
+
+  <h2>✅ City → <code>aria-label="City"</code></h2>
+  <p><strong>Verdict: Correct.</strong> Accessibility labels are written to describe the element's purpose to screen readers — they are stable and meaningful. In Playwright, this maps directly to <code>get_by_label("City")</code>. Excellent choice.</p>
+
+  <h2>⚠️ Country → placeholder (last resort)</h2>
+  <p><strong>Verdict: Correct identification, but this field needs fixing.</strong> You correctly identified that no stable attribute exists here. Using placeholder text is a last resort — placeholders can change wording, get translated, or be removed entirely. The real takeaway: this is a field you should raise with developers and ask them to add a <code>data-test-id</code> or <code>aria-label</code>.</p>
+
+  <hr>
+
+  <h2>Overall Summary</h2>
+  <ul>
+    <li>4 out of 6 picks were ideal ✅</li>
+    <li>1 pick was acceptable but flagged as risky ⚠️ (Phone / class)</li>
+    <li>1 pick correctly identified a gap ⚠️ (Country / no stable attribute)</li>
+    <li>Key lesson: when a field has no good locator, your job is to raise it — not just work around it.</li>
+  </ul>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+# "Show me a piece of HTML where the best locator is a data-* attribute, and one where it's an aria-label. Explain each choice."
+
+<div data-test-id="unique-element">This element is best located using a data-* attribute because it provides a unique identifier that is not likely to change, making it stable for testing purposes.</div>
+<button aria-label="Submit Form">Submit</button>
+The first element is best located using a data-* attribute because it allows us to assign a custom attribute that can be used specifically for testing or scripting without affecting the presentation or functionality of the element. The second element is best located using an aria-label because it provides an accessible name for screen readers and assistive technologies, making it a reliable locator for elements that may not have unique attributes but are still important for user interaction.

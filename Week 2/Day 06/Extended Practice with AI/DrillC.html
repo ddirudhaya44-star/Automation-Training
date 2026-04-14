@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill C · Reading a Complex Snippet</title>
+</head>
+<body>
+
+  <h1>Drill C · Reading a Complex Snippet</h1>
+  <p><strong>Duration:</strong> ~30 minutes</p>
+  <p>A realistic 40-line product card HTML snippet is provided below. Study it, then read the locator recommendations for each of the 6 elements.</p>
+
+  <hr>
+
+  <h2>The HTML Snippet — Product Card</h2>
+  <pre><code>
+&lt;div class="product-card" data-test-id="product-card"&gt;
+
+  &lt;!-- 1. Product Image --&gt;
+  &lt;div class="product-card__image-wrapper"&gt;
+    &lt;img
+      src="/images/running-shoe-pro.jpg"
+      alt="Running Shoe Pro"
+      class="product-card__image"
+      data-test-id="product-image"
+    &gt;
+  &lt;/div&gt;
+
+  &lt;!-- 2. Product Title --&gt;
+  &lt;div class="product-card__body"&gt;
+    &lt;h2 class="product-card__title" data-test-id="product-title"&gt;
+      Running Shoe Pro
+    &lt;/h2&gt;
+
+    &lt;!-- 3. Price --&gt;
+    &lt;span class="product-card__price" data-test-id="product-price"&gt;
+      €89.99
+    &lt;/span&gt;
+
+    &lt;!-- 4. Rating --&gt;
+    &lt;div class="product-card__rating" aria-label="Rating: 4 out of 5 stars" data-test-id="product-rating"&gt;
+      &lt;span class="sr-only"&gt;4 out of 5 stars&lt;/span&gt;
+      ★★★★☆
+    &lt;/div&gt;
+
+    &lt;!-- 5. Add to Cart Button --&gt;
+    &lt;button
+      class="btn add-to-cart-btn"
+      data-test-id="add-to-cart"
+      aria-label="Add Running Shoe Pro to cart"
+    &gt;
+      Add to Cart
+    &lt;/button&gt;
+
+    &lt;!-- 6. Wishlist Icon --&gt;
+    &lt;button
+      class="wishlist-icon-btn"
+      data-test-id="wishlist-toggle"
+      aria-label="Add to wishlist"
+      aria-pressed="false"
+    &gt;
+      ♡
+    &lt;/button&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+  </code></pre>
+
+  <hr>
+
+  <h2>Locator Recommendations</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Best Locator</th>
+        <th>Playwright Method</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Product Image</td>
+        <td><code>data-test-id="product-image"</code></td>
+        <td><code>get_by_test_id("product-image")</code></td>
+        <td>Purpose-built for testing. Alt text is a good fallback but can change with copy updates.</td>
+      </tr>
+      <tr>
+        <td>Product Title</td>
+        <td><code>data-test-id="product-title"</code></td>
+        <td><code>get_by_test_id("product-title")</code></td>
+        <td>Text content is readable but can change if the product is renamed. data-test-id is more robust.</td>
+      </tr>
+      <tr>
+        <td>Price</td>
+        <td><code>data-test-id="product-price"</code></td>
+        <td><code>get_by_test_id("product-price")</code></td>
+        <td>Price value changes constantly — never target by text. Always use the container's test id.</td>
+      </tr>
+      <tr>
+        <td>Rating</td>
+        <td><code>aria-label="Rating: 4 out of 5 stars"</code></td>
+        <td><code>get_by_label("Rating: 4 out of 5 stars")</code></td>
+        <td>The aria-label is descriptive and stable. data-test-id is equally good here.</td>
+      </tr>
+      <tr>
+        <td>Add to Cart Button</td>
+        <td><code>data-test-id="add-to-cart"</code></td>
+        <td><code>get_by_test_id("add-to-cart")</code></td>
+        <td>Most critical element on a product page — always deserves a dedicated test id. aria-label is a solid backup.</td>
+      </tr>
+      <tr>
+        <td>Wishlist Icon</td>
+        <td><code>aria-label="Add to wishlist"</code></td>
+        <td><code>get_by_label("Add to wishlist")</code></td>
+        <td>Icon buttons with no visible text MUST have aria-label for accessibility — and it doubles as a perfect locator.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Observations</h2>
+  <ul>
+    <li>Every interactive element has a <code>data-test-id</code> — this is what a well-maintained codebase looks like</li>
+    <li>The price element should never be targeted by its text value — prices change</li>
+    <li>Icon-only buttons (wishlist ♡) rely entirely on <code>aria-label</code> — both for accessibility and testability</li>
+    <li>The <code>sr-only</code> span inside the rating is for screen readers only — not a useful locator target</li>
+    <li>Wrapping divs with classes like <code>product-card__image-wrapper</code> are layout containers — target the actual element inside, not the wrapper</li>
+  </ul>
+
+</body>
+</html>

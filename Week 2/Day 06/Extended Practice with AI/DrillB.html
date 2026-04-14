@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill B · The Fragile Class Game</title>
+</head>
+<body>
+
+  <h1>Drill B · The Fragile Class Game</h1>
+  <p><strong>Duration:</strong> ~15 minutes</p>
+  <p>Below are 10 HTML class attributes — 5 stable, 5 fragile. Try to classify each one before reading the answer.</p>
+
+  <hr>
+
+  <h2>The 10 Classes</h2>
+  <ol>
+    <li><code>class="search-input"</code></li>
+    <li><code>class="sc-hKgILt bXyETr"</code></li>
+    <li><code>class="btn btn-primary mt-4 px-3"</code></li>
+    <li><code>class="user-avatar"</code></li>
+    <li><code>class="ember-view js-dropdown-toggle-abc123"</code></li>
+    <li><code>class="checkout-summary-total"</code></li>
+    <li><code>class="css-1a2b3c4d"</code></li>
+    <li><code>class="nav-logout-btn"</code></li>
+    <li><code>class="active selected highlighted"</code></li>
+    <li><code>class="product-card-title"</code></li>
+  </ol>
+
+  <hr>
+
+  <h2>Answers & Explanations</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Class</th>
+        <th>Stable or Fragile?</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>search-input</code></td>
+        <td>✅ Stable</td>
+        <td>Describes what the element IS — a search input. Meaningful and unlikely to change unless the feature itself is removed.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>sc-hKgILt bXyETr</code></td>
+        <td>❌ Fragile</td>
+        <td>CSS-in-JS generated hash classes (styled-components pattern). These are regenerated on every build — never use them as locators.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>btn btn-primary mt-4 px-3</code></td>
+        <td>❌ Fragile</td>
+        <td>Pure styling and spacing utilities (Bootstrap pattern). A designer changing the button colour or spacing would change these classes entirely.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>user-avatar</code></td>
+        <td>✅ Stable</td>
+        <td>Describes the element's purpose — a user avatar. Semantic and specific enough to be a reliable locator.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>ember-view js-dropdown-toggle-abc123</code></td>
+        <td>❌ Fragile</td>
+        <td>Two problems: "ember-view" is a framework-generated class, and "js-" classes are internal developer hooks with random suffixes. Both change unpredictably.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>checkout-summary-total</code></td>
+        <td>✅ Stable</td>
+        <td>Very specific and descriptive — it names a precise UI concept (the total in a checkout summary). High confidence this won't be renamed casually.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><code>css-1a2b3c4d</code></td>
+        <td>❌ Fragile</td>
+        <td>Generated hash class (Emotion / CSS-in-JS pattern). Changes on every build. Never a reliable locator.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><code>nav-logout-btn</code></td>
+        <td>✅ Stable</td>
+        <td>Clearly describes a specific button — the logout button in the nav. Semantic and unlikely to be renamed without a deliberate decision.</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><code>active selected highlighted</code></td>
+        <td>❌ Fragile</td>
+        <td>State-based classes — they appear and disappear depending on user interaction or page state. They are not unique identifiers; they describe temporary conditions.</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><code>product-card-title</code></td>
+        <td>✅ Stable</td>
+        <td>Specific and semantic — describes exactly what the element is. Good candidate for a locator, though a data-test-id would still be preferred.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Patterns to Remember</h2>
+  <ul>
+    <li><strong>Stable classes</strong> describe <em>what the element is or does</em> (search-input, user-avatar, nav-logout-btn)</li>
+    <li><strong>Fragile classes</strong> describe <em>styling, state, or are auto-generated</em> (btn-primary, active, sc-hKgILt)</li>
+    <li>Hashed/generated classes always contain random-looking strings of letters and numbers</li>
+    <li><code>js-</code> prefix = developer internal hook = fragile</li>
+    <li>State words like <code>active</code>, <code>selected</code>, <code>highlighted</code> = temporary = fragile</li>
+  </ul>
+
+</body>
+</html>

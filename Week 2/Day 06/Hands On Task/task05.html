@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 05 · Nested Elements — Parent, Child, Sibling</title>
+</head>
+<body>
+
+  <h1>Task 05 · Nested Elements</h1>
+  <p>Study the HTML snippet below, then read the annotations to understand parent, child, and sibling relationships.</p>
+
+  <hr>
+
+  <h2>The HTML Snippet</h2>
+
+  <pre><code>
+&lt;section id="product-card"&gt;                        &lt;!-- GRANDPARENT --&gt;
+
+  &lt;div class="card-header"&gt;                        &lt;!-- PARENT of img and h2 --&gt;
+    &lt;img src="shoe.jpg" alt="Running Shoe"&gt;         &lt;!-- CHILD of card-header --&gt;
+    &lt;h2&gt;Running Shoe Pro&lt;/h2&gt;                       &lt;!-- CHILD of card-header, SIBLING of img --&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card-body"&gt;                           &lt;!-- PARENT of p and span --&gt;
+    &lt;p class="description"&gt;Lightweight and fast.&lt;/p&gt; &lt;!-- CHILD of card-body --&gt;
+    &lt;span class="price"&gt;€89.99&lt;/span&gt;               &lt;!-- CHILD of card-body, SIBLING of p --&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card-footer"&gt;                         &lt;!-- PARENT of button --&gt;
+    &lt;button data-test-id="add-to-cart"&gt;             &lt;!-- CHILD of card-footer --&gt;
+      Add to Cart
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+&lt;/section&gt;
+  </code></pre>
+
+  <hr>
+
+  <h2>Relationship Annotations</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Relationship</th>
+        <th>Explanation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>&lt;section id="product-card"&gt;</code></td>
+        <td>Grandparent / Root</td>
+        <td>The outermost element. It contains all three divs and everything inside them.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;div class="card-header"&gt;</code></td>
+        <td>Child of section, Parent of img and h2</td>
+        <td>Sits directly inside the section. It wraps the image and title, making it their parent.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;img&gt;</code></td>
+        <td>Child of card-header</td>
+        <td>Lives directly inside card-header.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;h2&gt;</code></td>
+        <td>Child of card-header, Sibling of img</td>
+        <td>Same parent as the img — they sit next to each other inside card-header, so they are siblings.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;div class="card-body"&gt;</code></td>
+        <td>Child of section, Sibling of card-header</td>
+        <td>Both card-header and card-body share the same parent (section), making them siblings.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;p class="description"&gt;</code></td>
+        <td>Child of card-body</td>
+        <td>Lives directly inside card-body.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;span class="price"&gt;</code></td>
+        <td>Child of card-body, Sibling of p</td>
+        <td>Same parent as the paragraph — siblings inside card-body.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;button data-test-id="add-to-cart"&gt;</code></td>
+        <td>Child of card-footer</td>
+        <td>The only child of card-footer. Good locator: data-test-id targets it precisely regardless of where it sits in the tree.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaway</h2>
+  <ul>
+    <li><strong>Parent</strong> — the element directly above (wrapping) another element</li>
+    <li><strong>Child</strong> — an element directly inside a parent</li>
+    <li><strong>Sibling</strong> — elements that share the same parent</li>
+    <li><strong>Why it matters:</strong> Knowing structure lets you write locators like <em>"the button inside the product card"</em> — far more stable than <em>"any button on the page"</em></li>
+  </ul>
+
+</body>
+</html>

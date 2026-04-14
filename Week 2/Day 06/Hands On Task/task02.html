@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 02 · Best-Pick Locator Notes</title>
+</head>
+<body>
+
+  <h1>Task 02 · Best-Pick Locator Notes</h1>
+  <p>For each field in the registration form (Task 01), the best locator attribute is identified and explained below.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Available Attribute</th>
+        <th>Best-Pick Locator</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Username</td>
+        <td><code>id="username"</code></td>
+        <td><code>id</code></td>
+        <td>IDs are supposed to be unique on the page. Easy to target, very stable when meaningful and not auto-generated.</td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td><code>name="email"</code></td>
+        <td><code>name</code></td>
+        <td>The name attribute on inputs is stable and tied to form submission logic — developers rarely change it.</td>
+      </tr>
+      <tr>
+        <td>Phone</td>
+        <td><code>class="phone-input"</code></td>
+        <td><code>class</code> (with caution)</td>
+        <td>The class is specific enough here ("phone-input") but classes can be fragile if they mix styling. Use only when the class name is meaningful and unlikely to change.</td>
+      </tr>
+      <tr>
+        <td>Date of Birth</td>
+        <td><code>data-test-id="dob-input"</code></td>
+        <td><code>data-test-id</code></td>
+        <td>This is the gold standard. It exists purely for testing — developers don't change it for styling or layout reasons.</td>
+      </tr>
+      <tr>
+        <td>City</td>
+        <td><code>aria-label="City"</code></td>
+        <td><code>aria-label</code></td>
+        <td>Accessibility labels are meaningful and rarely removed. Also maps directly to Playwright's get_by_label().</td>
+      </tr>
+      <tr>
+        <td>Country</td>
+        <td>placeholder only (no stable attribute)</td>
+        <td>Text content / placeholder (last resort)</td>
+        <td>No stable attribute is available. Placeholder text can change and is the weakest option. This field would ideally be fixed by a developer to add a data-test-id or aria-label.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
