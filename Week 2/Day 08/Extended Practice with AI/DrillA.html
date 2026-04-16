@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill A · Absolute to Relative</title>
+</head>
+<body>
+
+  <h1>Drill A · Absolute to Relative</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>10 long absolute XPATH paths are given below — each starts from <code>/html/body</code> and relies on positional steps. Rewrite each as a short, stable relative XPATH. Then read the suggested answer.</p>
+
+  <hr>
+
+  <!-- ===== 1 ===== -->
+  <h2>Path 1</h2>
+  <pre><code>/html/body/div[1]/header/div/nav/ul/li[3]/a</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(//nav a[text()='About'])</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//nav a[text()='About']
+/* or: */
+//nav a[aria-current='page']</code></pre>
+  <p>The entire path from <code>/html/body</code> to <code>nav</code> is structural boilerplate. The third <code>&lt;li&gt;</code> position is fragile — if a link is added before it, the path points to the wrong element. Target the link by its text or current-page attribute instead.</p>
+
+  <hr>
+
+  <!-- ===== 2 ===== -->
+  <h2>Path 2</h2>
+  <pre><code>/html/body/div[2]/main/div/form/div[1]/input</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//form//input[@name='username']
+/* or: */
+//label[text()='Username']/following-sibling::input</code></pre>
+  <p><code>div[1]</code> inside a form is pure layout scaffolding. The input's <code>name</code> attribute is tied to form submission and is stable. If no name exists, navigate from the label.</p>
+
+  <hr>
+
+  <!-- ===== 3 ===== -->
+  <h2>Path 3</h2>
+  <pre><code>/html/body/div[1]/div[2]/section[2]/div/article[1]/div/h2</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//article[@data-test-id='post-1']/h2
+/* or: */
+//h2[normalize-space()='Article Title']</code></pre>
+  <p>Two positional divs, a section index, and an article index — all fragile. Identify the article by a test ID or its heading text directly.</p>
+
+  <hr>
+
+  <!-- ===== 4 ===== -->
+  <h2>Path 4</h2>
+  <pre><code>/html/body/div[3]/footer/div/div[2]/ul/li[1]/a</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//footer a[text()='Privacy Policy']
+/* or: */
+//footer a[@href='/privacy']</code></pre>
+  <p>The footer is a stable landmark — use it as scope. The first list item position is fragile. Target by link text or href instead.</p>
+
+  <hr>
+
+  <!-- ===== 5 ===== -->
+  <h2>Path 5</h2>
+  <pre><code>/html/body/div[1]/div/div/div/div[2]/button</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//button[@data-test-id='close-modal']
+/* or: */
+//button[normalize-space()='Close']</code></pre>
+  <p>Four consecutive unnamed divs — this is a modal or overlay pattern. The close button should have an aria-label or test ID. If not, match by its text.</p>
+
+  <hr>
+
+  <!-- ===== 6 ===== -->
+  <h2>Path 6</h2>
+  <pre><code>/html/body/main/section[1]/div/div[2]/form/button[2]</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//form//button[@type='submit']
+/* or: */
+//button[normalize-space()='Create Account']</code></pre>
+  <p><code>button[2]</code> means "the second button in the form" — often Cancel and Submit. Target the submit button by its type or text, not its position.</p>
+
+  <hr>
+
+  <!-- ===== 7 ===== -->
+  <h2>Path 7</h2>
+  <pre><code>/html/body/div[2]/div/div[1]/div/table/tbody/tr[5]/td[3]</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//tr[td[normalize-space()='John Smith']]//td[@data-col='status']
+/* or: */
+//table//tr[.//td[text()='John Smith']]/td[3]</code></pre>
+  <p>Row 5 and column 3 positions will break when rows are sorted or columns reordered. Anchor to a cell value in the row, then navigate to the target column by its header or data attribute.</p>
+
+  <hr>
+
+  <!-- ===== 8 ===== -->
+  <h2>Path 8</h2>
+  <pre><code>/html/body/div[1]/header/div[2]/div/button</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//header button[@aria-label='Open menu']
+/* or: */
+//header button[@data-test-id='hamburger-menu']</code></pre>
+  <p>Header hamburger buttons typically have an <code>aria-label</code> for accessibility. Use the header as scope and the aria-label as the anchor.</p>
+
+  <hr>
+
+  <!-- ===== 9 ===== -->
+  <h2>Path 9</h2>
+  <pre><code>/html/body/div[4]/section/div/div[1]/div/span</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//span[@data-test-id='price-display']
+/* or: */
+//span[contains(@class,'product-price')]</code></pre>
+  <p>If the span displays a price or status, it likely has a semantic class or test ID. A class that describes meaning (not style) is acceptable as a scope helper.</p>
+
+  <hr>
+
+  <!-- ===== 10 ===== -->
+  <h2>Path 10</h2>
+  <pre><code>/html/body/div[1]/div[3]/div/div[2]/ul/li[2]/div/input</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//label[normalize-space()='Remember me']/following-sibling::input[@type='checkbox']
+/* or: */
+//input[@name='remember_me']</code></pre>
+  <p>Positional <code>li[2]</code> inside a settings list breaks when items are reordered. If the input is a checkbox with a visible label, navigate from the label. If it has a name, use that.</p>
+
+  <hr>
+
+  <h2>Patterns to Notice</h2>
+  <ul>
+    <li>Any path containing <code>div[N]</code>, <code>li[N]</code>, <code>tr[N]</code>, <code>section[N]</code> is fragile by definition</li>
+    <li>The first meaningful landmark (form, header, footer, nav, article) is usually the right starting scope</li>
+    <li>After the scope, look for a stable attribute on the target itself: name, type, data-test-id, aria-label</li>
+    <li>If nothing stable exists, text matching is the next best option</li>
+    <li>If text matching is also fragile (dynamically generated), that is a conversation to have with the developer</li>
+  </ul>
+
+</body>
+</html>

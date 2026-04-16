@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill B · Text-Match Challenge</title>
+</head>
+<body>
+
+  <h1>Drill B · Text-Match Challenge</h1>
+  <p><strong>Duration:</strong> ~25 minutes</p>
+  <p>10 HTML snippets are given below. In each case, the only reliable locator is the element's visible text — there is no stable id, data-test-id, or meaningful attribute. Write the XPATH for each. Use <code>contains()</code> or <code>normalize-space()</code> where helpful. Then read the suggested answer.</p>
+
+  <hr>
+
+  <!-- ===== 1 ===== -->
+  <h2>Snippet 1</h2>
+  <pre><code>&lt;button class="btn btn-lg btn-block"&gt;Continue to Payment&lt;/button&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//button[normalize-space()='Continue to Payment']</code></pre>
+  <p>No test attribute, no id, three generic classes. Text match is the only reliable option. <code>normalize-space()</code> is safe to use here even though there are no extra spaces — it never hurts.</p>
+  <button class="btn btn-lg btn-block">Continue to Payment</button>
+
+  <hr>
+
+  <!-- ===== 2 ===== -->
+  <h2>Snippet 2</h2>
+  <pre><code>&lt;a class="nav-item active"&gt;My Account&lt;/a&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//a[normalize-space()='My Account']</code></pre>
+  <p><code>active</code> is a state class — it changes when the user navigates away. <code>nav-item</code> is a structural class shared by all nav links. Text is the stable anchor.</p>
+  <a class="nav-item active">My Account</a>
+
+  <hr>
+
+  <!-- ===== 3 ===== -->
+  <h2>Snippet 3</h2>
+  <pre><code>&lt;h2 class="section-title text-center fw-bold"&gt;
+  Featured Products
+&lt;/h2&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//h2[normalize-space()='Featured Products']</code></pre>
+  <p>The text spans two lines in source with indentation. <code>normalize-space()</code> handles this; plain <code>text()='Featured Products'</code> would fail because of the surrounding newlines.</p>
+  <h2 class="section-title text-center fw-bold">
+    Featured Products
+  </h2>
+
+  <hr>
+
+  <!-- ===== 4 ===== -->
+  <h2>Snippet 4</h2>
+  <pre><code>&lt;span class="badge badge-success"&gt;In Stock&lt;/span&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//span[normalize-space()='In Stock']
+/* or partial: */
+//span[contains(text(),'Stock')]</code></pre>
+  <p>Badge classes often change with design. The text "In Stock" reflects the actual business state you want to verify. Use <code>contains()</code> if you only care about the keyword "Stock".</p>
+  <span class="badge badge-success">In Stock</span>
+
+  <hr>
+
+  <!-- ===== 5 ===== -->
+  <h2>Snippet 5</h2>
+  <pre><code>&lt;li class="menu-item"&gt;Settings&lt;/li&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//li[normalize-space()='Settings']</code></pre>
+  <p>Every menu item shares the <code>menu-item</code> class. The text is the only differentiator. Scoping inside a nav would reduce false positives if the word "Settings" appears elsewhere.</p>
+  <ul><li class="menu-item">Settings</li></ul>
+
+  <hr>
+
+  <!-- ===== 6 ===== -->
+  <h2>Snippet 6</h2>
+  <pre><code>&lt;div class="alert alert-warning"&gt;Your session will expire in 5 minutes.&lt;/div&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//div[contains(text(),'session will expire')]</code></pre>
+  <p>The exact time value may vary — <code>contains()</code> is the right choice here. Matching on the stable part of the message ("session will expire") makes the locator resilient to number changes.</p>
+  <div class="alert alert-warning">Your session will expire in 5 minutes.</div>
+
+  <hr>
+
+  <!-- ===== 7 ===== -->
+  <h2>Snippet 7</h2>
+  <pre><code>&lt;th class="col-header sortable"&gt;  Order Date  &lt;/th&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//th[normalize-space()='Order Date']</code></pre>
+  <p>Table header cells are rarely given test IDs. The column name is stable — it is a business label unlikely to change. <code>normalize-space()</code> handles the padding spaces in source.</p>
+  <table border="1"><thead><tr><th class="col-header sortable">  Order Date  </th></tr></thead></table>
+
+  <hr>
+
+  <!-- ===== 8 ===== -->
+  <h2>Snippet 8</h2>
+  <pre><code>&lt;p class="empty-state-message"&gt;No results found for your search.&lt;/p&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//p[contains(text(),'No results found')]
+/* or exact: */
+//p[normalize-space()='No results found for your search.']</code></pre>
+  <p>This is an empty state message you might assert in a test. <code>contains()</code> is safer if the wording might vary slightly across locales. The class <code>empty-state-message</code> is acceptable as a locator too, if it is unique and semantically named.</p>
+  <p class="empty-state-message">No results found for your search.</p>
+
+  <hr>
+
+  <!-- ===== 9 ===== -->
+  <h2>Snippet 9</h2>
+  <pre><code>&lt;button type="button" class="btn-close-modal"&gt;
+    ✕ Cancel
+&lt;/button&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//button[contains(normalize-space(),'Cancel')]</code></pre>
+  <p>The ✕ symbol and the surrounding whitespace make a plain <code>text()</code> match awkward. <code>contains(normalize-space(), 'Cancel')</code> combines normalisation with partial matching — robust and readable.</p>
+  <button type="button" class="btn-close-modal">
+      ✕ Cancel
+  </button>
+
+  <hr>
+
+  <!-- ===== 10 ===== -->
+  <h2>Snippet 10</h2>
+  <pre><code>&lt;label class="radio-label"&gt;
+  &lt;input type="radio" name="delivery" value="express" /&gt;
+  Express Delivery (€9.99)
+&lt;/label&gt;</code></pre>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//label[contains(., 'Express Delivery')]
+/* to get the radio input inside: */
+//label[contains(., 'Express Delivery')]/input[@type='radio']</code></pre>
+  <p>The label contains both an input and a text node. Using <code>.</code> (the full content of the node) with <code>contains()</code> searches the entire label text. The price in parentheses might change, so <code>contains()</code> on the stable part is smarter than an exact match.</p>
+  <label class="radio-label">
+    <input type="radio" name="delivery" value="express" />
+    Express Delivery (€9.99)
+  </label>
+
+  <hr>
+
+  <h2>Patterns to Notice</h2>
+  <ul>
+    <li>Use <code>normalize-space()='exact text'</code> when the full text is stable and you want an exact match</li>
+    <li>Use <code>contains(text(), 'keyword')</code> when part of the text is dynamic (counts, prices, timestamps)</li>
+    <li>Use <code>contains(normalize-space(), 'keyword')</code> when there is both whitespace uncertainty and a partial match need</li>
+    <li>Use <code>contains(., 'keyword')</code> when the element has mixed content (child elements + text nodes)</li>
+    <li>Avoid building XPATH around style classes — even when no test ID exists, text is a better anchor than class names</li>
+  </ul>
+
+</body>
+</html>

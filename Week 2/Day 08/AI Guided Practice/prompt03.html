@@ -1,0 +1,92 @@
+# "When would XPATH be better than CSS for a locator? Give three realistic cases."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 03 · When XPATH Beats CSS</title>
+</head>
+<body>
+
+  <h1>Prompt 03 · When XPATH Beats CSS</h1>
+  <p><strong>Prompt:</strong> "When would XPATH be better than CSS for a locator? Give three realistic cases."</p>
+
+  <hr>
+
+  <h2>The Short Answer</h2>
+  <p>CSS is the default — it is shorter and easier to read. XPATH wins in three situations: when you need to match by visible text, when you need to navigate to a sibling or parent, and when you need to walk up to an ancestor. CSS cannot do any of these.</p>
+
+  <hr>
+
+  <h2>Case 1 · Matching by Visible Text</h2>
+  <p><strong>Situation:</strong> A button has no <code>id</code>, no <code>data-test-id</code>, and its class is a generic styling class. The only thing that makes it unique is its label.</p>
+
+  <pre><code>&lt;button class="btn btn-primary"&gt;Confirm Order&lt;/button&gt;</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Approach</th><th>Locator</th><th>Works?</th></tr></thead>
+    <tbody>
+      <tr><td>CSS</td><td><code>.btn.btn-primary</code></td><td>❌ Matches every primary button on the page</td></tr>
+      <tr><td>XPATH</td><td><code>//button[normalize-space()='Confirm Order']</code></td><td>✅ Matches exactly this button</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Case 2 · Finding an Input via Its Label (Sibling Traversal)</h2>
+  <p><strong>Situation:</strong> A form has two email fields — billing and shipping. Both inputs have the same <code>type</code> and <code>name</code>. The only difference is the label next to each one.</p>
+
+  <pre><code>&lt;div class="field-group"&gt;
+  &lt;label&gt;Billing Email&lt;/label&gt;
+  &lt;input type="email" name="email" /&gt;
+&lt;/div&gt;
+&lt;div class="field-group"&gt;
+  &lt;label&gt;Shipping Email&lt;/label&gt;
+  &lt;input type="email" name="email" /&gt;
+&lt;/div&gt;</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Approach</th><th>Locator</th><th>Works?</th></tr></thead>
+    <tbody>
+      <tr><td>CSS</td><td><code>input[name='email']</code></td><td>❌ Returns both inputs — CSS cannot read the label</td></tr>
+      <tr><td>XPATH</td><td><code>//label[text()='Billing Email']/following-sibling::input</code></td><td>✅ Finds the billing email input specifically</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Case 3 · Walking Up to a Parent or Ancestor</h2>
+  <p><strong>Situation:</strong> You want to find the entire product card that contains a specific "Add to Cart" button, so you can then check the price or title within that card.</p>
+
+  <pre><code>&lt;div class="product-card"&gt;
+  &lt;h2&gt;Trail Runner X&lt;/h2&gt;
+  &lt;span class="price"&gt;€89.99&lt;/span&gt;
+  &lt;button data-test-id="add-to-cart-1"&gt;Add to Cart&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Approach</th><th>Locator</th><th>Works?</th></tr></thead>
+    <tbody>
+      <tr><td>CSS</td><td>No way to select parent from a child</td><td>❌ CSS has no parent selector</td></tr>
+      <tr><td>XPATH</td><td><code>//button[@data-test-id='add-to-cart-1']/ancestor::div[@class='product-card']</code></td><td>✅ Navigates up to the card container</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Summary — When to Reach for XPATH</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>You need to…</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Match an element by its visible text</td><td>XPATH — <code>text()</code> or <code>normalize-space()</code></td></tr>
+      <tr><td>Find an input through its label</td><td>XPATH — <code>/following-sibling::</code></td></tr>
+      <tr><td>Select a parent or ancestor element</td><td>XPATH — <code>/parent::*</code> or <code>/ancestor::</code></td></tr>
+      <tr><td>Anything else</td><td>CSS — simpler and faster</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Playwright note:</strong> <code>get_by_text()</code>, <code>get_by_label()</code>, and <code>get_by_role()</code> handle Cases 1 and 2 even more cleanly — you will meet those in Day 10.</p>
+
+</body>
+</html>

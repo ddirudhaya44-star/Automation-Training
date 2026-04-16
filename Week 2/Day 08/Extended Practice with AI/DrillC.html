@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill C · Sibling Traversal</title>
+</head>
+<body>
+
+  <h1>Drill C · Sibling Traversal</h1>
+  <p><strong>Duration:</strong> ~25 minutes</p>
+  <p>5 form snippets are given below. Each input has a <code>&lt;label&gt;</code> next to it. Write an XPATH that starts from the label and finds the corresponding input using <code>following-sibling</code>. Then read the suggested answer.</p>
+
+  <hr>
+
+  <!-- ===== 1 ===== -->
+  <h2>Form 1 · Simple Label-Input Pair</h2>
+  <pre><code>&lt;div class="form-group"&gt;
+  &lt;label&gt;Username&lt;/label&gt;
+  &lt;input type="text" /&gt;
+&lt;/div&gt;</code></pre>
+  <h3>Challenge</h3>
+  <p>The input has no <code>id</code>, no <code>name</code>, no attributes at all. Write an XPATH that locates this specific input via the label.</p>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//label[text()='Username']/following-sibling::input</code></pre>
+  <p>The label and input are siblings inside the same <code>&lt;div&gt;</code>. <code>following-sibling::input</code> moves to the next <code>&lt;input&gt;</code> sibling in the same parent. This is the canonical sibling traversal pattern.</p>
+  <div class="form-group">
+    <label>Username</label>
+    <input type="text" placeholder="Enter username" />
+  </div>
+
+  <hr>
+
+  <!-- ===== 2 ===== -->
+  <h2>Form 2 · Multiple Fields, Same Container</h2>
+  <pre><code>&lt;div class="form-group"&gt;
+  &lt;label&gt;First Name&lt;/label&gt;
+  &lt;input type="text" /&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+  &lt;label&gt;Last Name&lt;/label&gt;
+  &lt;input type="text" /&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+  &lt;label&gt;Date of Birth&lt;/label&gt;
+  &lt;input type="date" /&gt;
+&lt;/div&gt;</code></pre>
+  <h3>Challenge</h3>
+  <p>Write three separate XPATHs — one for each input — using the label as the anchor.</p>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answers</h3>
+  <pre><code>//label[text()='First Name']/following-sibling::input
+//label[text()='Last Name']/following-sibling::input
+//label[text()='Date of Birth']/following-sibling::input</code></pre>
+  <p>Each label-input pair lives in its own <code>&lt;div&gt;</code>, so the sibling scope is clean — there is no risk of jumping to the wrong input. Each XPATH is independently unique.</p>
+  <form>
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text" placeholder="First name" />
+    </div>
+    <div class="form-group">
+      <label>Last Name</label>
+      <input type="text" placeholder="Last name" />
+    </div>
+    <div class="form-group">
+      <label>Date of Birth</label>
+      <input type="date" />
+    </div>
+  </form>
+
+  <hr>
+
+  <!-- ===== 3 ===== -->
+  <h2>Form 3 · Label and Input with an Icon Between Them</h2>
+  <pre><code>&lt;div class="field"&gt;
+  &lt;label&gt;Password&lt;/label&gt;
+  &lt;span class="icon icon-lock"&gt;&lt;/span&gt;
+  &lt;input type="password" /&gt;
+&lt;/div&gt;</code></pre>
+  <h3>Challenge</h3>
+  <p>There is now a <code>&lt;span&gt;</code> between the label and the input. Does your XPATH still work?</p>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//label[text()='Password']/following-sibling::input[@type='password']</code></pre>
+  <p><code>following-sibling::input</code> skips the <code>&lt;span&gt;</code> and goes directly to the next <code>&lt;input&gt;</code> sibling. Adding <code>[@type='password']</code> makes it even more precise.</p>
+  <div class="field">
+    <label>Password</label>
+    <span class="icon icon-lock">🔒</span>
+    <input type="password" placeholder="Enter password" />
+  </div>
+
+  <hr>
+
+  <!-- ===== 4 ===== -->
+  <h2>Form 4 · Two Identical Inputs, Different Labels</h2>
+  <pre><code>&lt;form id="payment-form"&gt;
+  &lt;div class="field"&gt;
+    &lt;label&gt;Billing Email&lt;/label&gt;
+    &lt;input type="email" /&gt;
+  &lt;/div&gt;
+  &lt;div class="field"&gt;
+    &lt;label&gt;Shipping Email&lt;/label&gt;
+    &lt;input type="email" /&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+  <h3>Challenge</h3>
+  <p>Both inputs are <code>type="email"</code> with no other attributes. Write an XPATH for each that returns exactly one result.</p>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answers</h3>
+  <pre><code>//label[text()='Billing Email']/following-sibling::input
+//label[text()='Shipping Email']/following-sibling::input</code></pre>
+  <p>This is the primary use case for sibling traversal. <code>input[type='email']</code> returns two results. Navigating from the label makes each locator unique without needing any attribute on the input itself.</p>
+  <form id="payment-form">
+    <div class="field">
+      <label>Billing Email</label>
+      <input type="email" placeholder="Billing email" />
+    </div>
+    <div class="field">
+      <label>Shipping Email</label>
+      <input type="email" placeholder="Shipping email" />
+    </div>
+  </form>
+
+  <hr>
+
+  <!-- ===== 5 ===== -->
+  <h2>Form 5 · Label Before a Select Dropdown</h2>
+  <pre><code>&lt;div class="field"&gt;
+  &lt;label&gt;Country&lt;/label&gt;
+  &lt;select&gt;
+    &lt;option value=""&gt;-- Select --&lt;/option&gt;
+    &lt;option value="fi"&gt;Finland&lt;/option&gt;
+    &lt;option value="se"&gt;Sweden&lt;/option&gt;
+    &lt;option value="de"&gt;Germany&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+  <h3>Challenge</h3>
+  <p>The sibling is now a <code>&lt;select&gt;</code>, not an <code>&lt;input&gt;</code>. Write the XPATH to locate the dropdown via its label.</p>
+  <h3>Your XPATH</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>//label[text()='Country']/following-sibling::select</code></pre>
+  <p>The axis <code>following-sibling::</code> works for any element type. Change <code>::input</code> to <code>::select</code> (or <code>::textarea</code>, or <code>::*</code> for any sibling) as appropriate.</p>
+  <div class="field">
+    <label>Country</label>
+    <select>
+      <option value="">-- Select --</option>
+      <option value="fi">Finland</option>
+      <option value="se">Sweden</option>
+      <option value="de">Germany</option>
+    </select>
+  </div>
+
+  <hr>
+
+  <h2>Patterns to Notice</h2>
+  <ul>
+    <li><code>following-sibling::input</code> — works when label and input share the same parent, regardless of what is between them</li>
+    <li>Swap <code>input</code> for <code>select</code>, <code>textarea</code>, or <code>*</code> depending on the element type you need</li>
+    <li>Add an attribute filter like <code>[@type='email']</code> for extra precision when multiple inputs are siblings</li>
+    <li>This pattern is your first choice when inputs lack stable attributes — before reaching for absolute paths or index selectors</li>
+    <li>Playwright's <code>get_by_label()</code> does this automatically — but knowing the raw XPATH helps you understand what it does under the hood</li>
+  </ul>
+
+</body>
+</html>
