@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 02 · Checking if a Locator is Too Broad</title>
+</head>
+<body>
+
+  <h1>Prompt 02 · Checking if a Locator is Too Broad</h1>
+  <p><strong>Prompt:</strong> "How do I check if a locator is too broad in DevTools?"</p>
+
+  <hr>
+
+  <h2>The Problem with Broad Locators</h2>
+  <p>A locator is "too broad" when it matches more than one element on the page. In a test, this causes Playwright to either interact with the wrong element or throw a strict mode error — because it expects exactly one match.</p>
+
+  <hr>
+
+  <h2>How to Check in DevTools Console</h2>
+  <ol>
+    <li>Open DevTools → Console tab</li>
+    <li>Run your selector using <code>$$()</code></li>
+    <li>Check the number in the returned array</li>
+  </ol>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Result</th>
+        <th>Meaning</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Array(0)</code></td>
+        <td>Nothing matched — selector is wrong or element not yet on page</td>
+        <td>Fix the selector or wait for the element to load</td>
+      </tr>
+      <tr>
+        <td><code>Array(1)</code></td>
+        <td>Exactly one match — precise locator ✅</td>
+        <td>Safe to use in a test</td>
+      </tr>
+      <tr>
+        <td><code>Array(3+)</code></td>
+        <td>Too broad — matches multiple elements</td>
+        <td>Narrow it down (see strategies below)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>How to Narrow a Broad Locator</h2>
+
+  <h3>Strategy 1 — Add an attribute</h3>
+  <pre><code>// Too broad
+$$('button')
+
+// Narrowed with type
+$$('button[type="submit"]')
+
+// Narrowed with data-testid
+$$('button[data-testid="login-btn"]')</code></pre>
+
+  <h3>Strategy 2 — Scope to a parent container</h3>
+  <pre><code>// Too broad — all inputs on the page
+$$('input')
+
+// Scoped inside the login form
+$$('#login-form input[name="email"]')</code></pre>
+
+  <h3>Strategy 3 — Use a more specific class or ID</h3>
+  <pre><code>// Too broad
+$$('.btn')
+
+// More specific
+$$('.btn-primary.checkout-btn')</code></pre>
+
+  <hr>
+
+  <h2>Also Check in the Elements Panel</h2>
+  <p>Press <strong>Ctrl+F</strong> inside the Elements panel and type your class or attribute. The panel shows <em>X of Y matches</em> at the top right — if Y is greater than 1, your selector is too broad.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Always check <code>$$(selector).length</code> before trusting a locator</li>
+    <li>A good locator returns exactly <strong>1</strong> result</li>
+    <li>Scope to a parent, add an attribute, or use a data-testid to narrow broad matches</li>
+    <li>Playwright's strict mode will throw an error if a locator resolves to more than one element — catching this in DevTools first saves debugging time</li>
+  </ul>
+
+</body>
+</html>

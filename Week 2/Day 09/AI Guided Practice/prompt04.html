@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 04 · Force State in DevTools</title>
+</head>
+<body>
+
+  <h1>Prompt 04 · Force State in DevTools</h1>
+  <p><strong>Prompt:</strong> "What does 'Force state' do in DevTools and when should I use it?"</p>
+
+  <hr>
+
+  <h2>What Force State Does</h2>
+  <p>Force state lets you lock an element into a CSS pseudo-state — <code>:hover</code>, <code>:focus</code>, <code>:active</code>, <code>:visited</code> — without physically triggering it with your mouse or keyboard. The element stays in that state even when you move the mouse away, so you can inspect it properly in the Elements panel.</p>
+
+  <hr>
+
+  <h2>How to Use It</h2>
+  <ol>
+    <li>Open DevTools → Elements panel</li>
+    <li>Select the element you want to inspect (use the Inspect arrow or click it in the tree)</li>
+    <li>Right-click the element in the Elements panel</li>
+    <li>Choose <strong>Force state</strong></li>
+    <li>Select the state: <code>:hover</code>, <code>:focus</code>, <code>:active</code>, or <code>:visited</code></li>
+    <li>The element is now frozen in that state — inspect it, find the child elements that appear</li>
+  </ol>
+
+  <hr>
+
+  <h2>When to Use It</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Situation</th>
+        <th>State to Force</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A dropdown menu only appears when you hover over the nav item</td>
+        <td><code>:hover</code></td>
+        <td>Keeps the dropdown visible while you inspect its child links</td>
+      </tr>
+      <tr>
+        <td>A tooltip only shows on hover</td>
+        <td><code>:hover</code></td>
+        <td>Lets you read the tooltip text and write a locator for it</td>
+      </tr>
+      <tr>
+        <td>An input's styling changes when focused</td>
+        <td><code>:focus</code></td>
+        <td>Lets you inspect the focused style or confirm the element is targetable</td>
+      </tr>
+      <tr>
+        <td>A button has a different look while being clicked</td>
+        <td><code>:active</code></td>
+        <td>Lets you inspect the active/pressed appearance</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Problem it Solves</h2>
+  <p>Without Force state, as soon as you move your mouse from the nav item to the DevTools panel, the dropdown closes and disappears from the DOM (or becomes hidden). You can't inspect something that's gone.</p>
+  <p>Force state freezes the element in the triggered state — the dropdown stays open, the tooltip stays visible — so you can calmly inspect and write your locator.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Force state is in the Elements panel — right-click any element in the HTML tree</li>
+    <li>Most commonly used with <code>:hover</code> for dropdowns and tooltips</li>
+    <li>It only changes the visual/DOM state for inspection — it doesn't trigger JavaScript click handlers</li>
+    <li>The forced state is removed when you deselect it or close DevTools</li>
+  </ul>
+
+</body>
+</html>

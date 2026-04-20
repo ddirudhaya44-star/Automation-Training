@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill B · The Brittle Selector Lab</title>
+</head>
+<body>
+
+  <h1>Drill B · The Brittle Selector Lab</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>Ask AI to generate 5 "copy-selector"-style CSS selectors — long, deeply nested, style-based. For each, open any real page and find an equivalent short, stable selector for a similar element.</p>
+
+  <hr>
+
+  <h2>The Goal</h2>
+  <p>Train your eye to spot brittle patterns and immediately see what a better version looks like. By the end of this drill, a long nested selector should feel obviously wrong to you.</p>
+
+  <hr>
+
+  <h2>AI Prompt to Use</h2>
+  <blockquote>
+    <em>"Generate 5 brittle CSS selectors that look like they were produced by 'Copy selector' in DevTools. Make them deeply nested, positional, and style-dependent. I want to practice rewriting them."</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>The 5 Brittle Selectors</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Brittle Selector (from AI)</th>
+        <th>Why It's Brittle</th>
+        <th>Your Stable Rewrite</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Common Brittle Patterns to Look For</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Pattern</th>
+        <th>Example</th>
+        <th>Why Fragile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Positional child</td>
+        <td><code>section:nth-child(3)</code></td>
+        <td>Breaks if an element is added before it</td>
+      </tr>
+      <tr>
+        <td>Deep nesting</td>
+        <td><code>#app > div > main > div > section > button</code></td>
+        <td>Any layout change breaks the chain</td>
+      </tr>
+      <tr>
+        <td>Auto-generated class</td>
+        <td><code>.sc-28ec2f00-3.bsWWZr</code></td>
+        <td>Changes with every CSS-in-JS rebuild</td>
+      </tr>
+      <tr>
+        <td>Style-only class</td>
+        <td><code>.text-blue-600.font-semibold</code></td>
+        <td>Changes with every redesign</td>
+      </tr>
+      <tr>
+        <td>Absolute XPATH</td>
+        <td><code>/html/body/div[1]/main/section[2]/button</code></td>
+        <td>Encodes the entire page structure</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Brittle selectors work — until the page changes. The question is how long before they break.</li>
+    <li>Every <code>nth-child</code>, positional index, or auto-generated class is a maintenance risk</li>
+    <li>A stable rewrite is almost always shorter and more readable than the brittle original</li>
+    <li>If you can't find a stable selector, that's a conversation to have with the developer about adding <code>data-testid</code></li>
+  </ul>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 01 · Testing CSS Selectors in DevTools</title>
+</head>
+<body>
+
+  <h1>Prompt 01 · Testing CSS Selectors in DevTools</h1>
+  <p><strong>Prompt:</strong> "Explain how to test a CSS selector using <code>$$(...)</code> in browser DevTools."</p>
+
+  <hr>
+
+  <h2>What <code>$$()</code> Does</h2>
+  <p><code>$$('selector')</code> is a shorthand available in the browser DevTools Console. It runs <code>document.querySelectorAll()</code> and returns an array of every element on the page that matches the selector.</p>
+
+  <hr>
+
+  <h2>Step-by-Step</h2>
+  <ol>
+    <li>Open DevTools — press <strong>F12</strong> (Windows/Linux) or <strong>Cmd+Option+I</strong> (Mac)</li>
+    <li>Click the <strong>Console</strong> tab</li>
+    <li>Type your selector inside <code>$$('...')</code> and press Enter</li>
+    <li>Read the result array — expand it to see the matched elements</li>
+  </ol>
+
+  <hr>
+
+  <h2>Examples</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Console Command</th>
+        <th>What It Finds</th>
+        <th>Good Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>$$('#search')</code></td>
+        <td>Element with id="search"</td>
+        <td>Array of 1 element</td>
+      </tr>
+      <tr>
+        <td><code>$$('.btn-primary')</code></td>
+        <td>All elements with class btn-primary</td>
+        <td>Array of 1 (ideally)</td>
+      </tr>
+      <tr>
+        <td><code>$$('input[name="email"]')</code></td>
+        <td>Input with name attribute equal to "email"</td>
+        <td>Array of 1 element</td>
+      </tr>
+      <tr>
+        <td><code>$$('a')</code></td>
+        <td>Every link on the page</td>
+        <td>Usually too many — too broad</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Interpreting the Result</h2>
+  <ul>
+    <li><strong>Array(0)</strong> — zero matches. Your selector is wrong, or the element isn't on the page yet.</li>
+    <li><strong>Array(1)</strong> — one match. You have a good, precise locator. ✅</li>
+    <li><strong>Array(5) or more</strong> — too broad. Narrow it down before using it in a test.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Going Further</h2>
+  <pre><code>$$('button').length                      // total count of matches
+$$('button')[0].textContent              // text of the first match
+$$('button').map(b => b.textContent)     // text of every match</code></pre>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><code>$$()</code> is only available in DevTools Console — it is not a Playwright command</li>
+    <li>Always aim for exactly 1 result before using a selector in a test</li>
+    <li>Use <code>.length</code> to quickly count without expanding the array</li>
+    <li>Use <code>.map()</code> to read text content across multiple matches at once</li>
+  </ul>
+
+</body>
+</html>
