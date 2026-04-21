@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 03 · Why Copy Selector is Dangerous</title>
+</head>
+<body>
+
+  <h1>Prompt 03 · Why Copy Selector is Dangerous</h1>
+  <p><strong>Prompt:</strong> "Why is copying the browser's generated XPath usually a bad idea?"</p>
+
+  <hr>
+
+  <h2>What "Copy Selector" and "Copy XPath" Produce</h2>
+  <p>When you right-click an element in the Elements panel and choose <strong>Copy → Copy selector</strong> or <strong>Copy → Copy XPath</strong>, the browser generates a path that describes exactly where the element sits in the current DOM tree.</p>
+
+  <h3>Example — Copy selector output:</h3>
+  <pre><code>#app > div.wrap > main > section:nth-child(3) > div > button.btn-primary</code></pre>
+
+  <h3>Example — Copy XPath output:</h3>
+  <pre><code>//*[@id="app"]/div[1]/main/section[3]/div/button</code></pre>
+
+  <hr>
+
+  <h2>Why These Break</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Problem</th>
+        <th>Explanation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Positional indices</td>
+        <td><code>section[3]</code> and <code>nth-child(3)</code> mean "the third section". Add a banner above it and it becomes section[4] — test breaks.</td>
+      </tr>
+      <tr>
+        <td>Layout-dependent</td>
+        <td>The path encodes every wrapper div along the way. Any layout change or component refactor breaks it immediately.</td>
+      </tr>
+      <tr>
+        <td>Style-based classes</td>
+        <td>Classes like <code>div.wrap</code> or <code>button.btn-primary</code> often come from a CSS framework and change with redesigns.</td>
+      </tr>
+      <tr>
+        <td>No semantic meaning</td>
+        <td>Looking at <code>/div[1]/main/section[3]/div/button</code> tells you nothing about what the button does — hard to maintain.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>What to Do Instead</h2>
+  <p>Use these as a <strong>starting point only</strong>. From the generated path, identify the element, then write a short stable selector:</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Instead of</th>
+        <th>Use</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>//*[@id="app"]/div[1]/main/section[3]/div/button</code></td>
+        <td><code>//button[@data-testid="submit-order"]</code></td>
+        <td>data-testid is stable and descriptive</td>
+      </tr>
+      <tr>
+        <td><code>#app > div.wrap > main > section:nth-child(3) > button</code></td>
+        <td><code>button[type="submit"]</code></td>
+        <td>Type attribute is tied to function, not layout</td>
+      </tr>
+      <tr>
+        <td><code>/html/body/div[2]/form/div/input</code></td>
+        <td><code>//input[@name="email"]</code></td>
+        <td>Name attribute is stable — tied to form submission</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Rule</h2>
+  <p>Never copy these directly into a test. Use them to find the element in the tree, then look at the element's own attributes — id, name, data-testid, aria-label, type — and build a short selector from those instead.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Browser-generated selectors encode layout structure — they break when layout changes</li>
+    <li>Positional indices like <code>[3]</code> or <code>nth-child</code> are the most fragile part</li>
+    <li>A good locator is short, readable, and based on the element's own stable attributes</li>
+    <li>"Copy selector" is useful for finding the element — not for copying into your test</li>
+  </ul>
+
+</body>
+</html>

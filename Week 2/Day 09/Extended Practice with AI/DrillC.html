@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill C · Network Panel Practice</title>
+</head>
+<body>
+
+  <h1>Drill C · Network Panel Practice</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>Open any website with a search function. Fire a search. In the Network panel, find the request the search triggered. Note the method, URL, and status code. Ask AI to explain what each piece means.</p>
+
+  <hr>
+
+  <h2>How to Set Up</h2>
+  <ol>
+    <li>Open a site with a search bar (e.g. bbc.com, wikipedia.org, github.com)</li>
+    <li>Open DevTools → Network tab</li>
+    <li>Filter by <strong>Fetch/XHR</strong> to see only API calls</li>
+    <li>Type a search query and submit</li>
+    <li>Watch the Network panel for new requests appearing</li>
+    <li>Click a request to inspect it</li>
+  </ol>
+
+  <hr>
+
+  <h2>What to Record</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Where to Find It</th>
+        <th>Your Observation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Request URL</td>
+        <td>Headers tab → Request URL</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Method</td>
+        <td>Headers tab → Request Method</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Status Code</td>
+        <td>Headers tab → Status Code</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Query string / body</td>
+        <td>Payload tab (if POST) or URL params</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Response format</td>
+        <td>Response tab — is it JSON, HTML, XML?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Status Code Reference</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Meaning</th>
+        <th>Good or Bad?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>200</td><td>OK — request succeeded</td><td>✅ Good</td></tr>
+      <tr><td>201</td><td>Created — resource was created</td><td>✅ Good</td></tr>
+      <tr><td>301/302</td><td>Redirect</td><td>⚠️ Check where it goes</td></tr>
+      <tr><td>400</td><td>Bad Request — something wrong with the request</td><td>❌ Bad</td></tr>
+      <tr><td>401</td><td>Unauthorised — not logged in</td><td>❌ Bad</td></tr>
+      <tr><td>403</td><td>Forbidden — no permission</td><td>❌ Bad</td></tr>
+      <tr><td>404</td><td>Not Found</td><td>❌ Bad</td></tr>
+      <tr><td>500</td><td>Server Error</td><td>❌ Bad</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>AI Prompt to Use</h2>
+  <blockquote>
+    <em>"I fired a search on [website] and found this request in the Network panel: method=[X], URL=[Y], status=[Z], response=[paste snippet]. Explain what each piece means and what a test should verify here."</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>Bonus — Copy as cURL</h2>
+  <p>Right-click any request in the Network panel → <strong>Copy → Copy as cURL</strong>. Paste it into your terminal to replay the request outside the browser. This is very useful for API testing later in the course.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>The Network panel shows the real requests — not what the UI looks like but what it actually does</li>
+    <li>Filter by Fetch/XHR to cut out noise from images, fonts, and stylesheets</li>
+    <li>Method + URL + status code is the minimum you need to describe any API call</li>
+    <li>In later weeks you will mock and intercept these requests in Playwright tests</li>
+  </ul>
+
+</body>
+</html>

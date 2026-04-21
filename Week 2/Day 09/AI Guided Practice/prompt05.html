@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 05 · Console Snippets Beyond Counting</title>
+</head>
+<body>
+
+  <h1>Prompt 05 · Console Snippets Beyond Counting</h1>
+  <p><strong>Prompt:</strong> "Show me 3 Console snippets I can use to inspect elements beyond just counting them."</p>
+
+  <hr>
+
+  <h2>Beyond <code>.length</code> — Digging into Results</h2>
+  <p>Once <code>$$()</code> returns an array of elements, you can do much more than just count them. Here are three practical snippets.</p>
+
+  <hr>
+
+  <h2>Snippet 1 — Read All Text Content</h2>
+  <pre><code>$$('button').map(b => b.textContent.trim())</code></pre>
+  <p>Returns an array of the visible text inside every button on the page. Use this to:</p>
+  <ul>
+    <li>Audit what buttons exist on a page before writing tests</li>
+    <li>Confirm the button you want has unique text</li>
+    <li>Spot duplicate button labels that could cause selector ambiguity</li>
+  </ul>
+  <p><strong>Example output:</strong> <code>['Login', 'Sign Up', 'Cancel', 'Submit', 'Learn More']</code></p>
+
+  <hr>
+
+  <h2>Snippet 2 — Read All href Attributes</h2>
+  <pre><code>$$('a').map(a => a.href)</code></pre>
+  <p>Returns every link URL on the page. Use this to:</p>
+  <ul>
+    <li>Check if a specific URL exists among the links</li>
+    <li>Verify navigation links before writing a test that clicks them</li>
+    <li>Find broken or unexpected links</li>
+  </ul>
+  <p><strong>Variation — filter to only external links:</strong></p>
+  <pre><code>$$('a').map(a => a.href).filter(href => href.startsWith('http'))</code></pre>
+
+  <hr>
+
+  <h2>Snippet 3 — Read a Specific Attribute Across Multiple Elements</h2>
+  <pre><code>$$('[data-testid]').map(el => el.getAttribute('data-testid'))</code></pre>
+  <p>Returns every <code>data-testid</code> value on the page at once. Use this to:</p>
+  <ul>
+    <li>Quickly see which elements have test IDs — the safest locators</li>
+    <li>Confirm the exact spelling of a data-testid before using it in a test</li>
+    <li>Find out whether a page has good testability coverage</li>
+  </ul>
+  <p><strong>Example output:</strong> <code>['main-nav', 'login-btn', 'search-input', 'hero-banner']</code></p>
+
+  <hr>
+
+  <h2>Bonus — Inspect a Single Element Deeply</h2>
+  <pre><code>// Get the full outer HTML of the first match
+$$('form')[0].outerHTML
+
+// Get all attributes of an element
+let el = $$('button[type="submit"]')[0];
+[...el.attributes].map(a => `${a.name}="${a.value}"`)
+</code></pre>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><code>.map()</code> transforms an array of elements into an array of values — text, attributes, URLs</li>
+    <li><code>.filter()</code> narrows the array to only the items you care about</li>
+    <li><code>[0]</code> accesses the first element so you can dig into it individually</li>
+    <li>These snippets help you understand the page before writing a single line of test code</li>
+  </ul>
+
+</body>
+</html>

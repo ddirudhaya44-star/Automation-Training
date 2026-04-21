@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill D · Force State Drill</title>
+</head>
+<body>
+
+  <h1>Drill D · Force State Drill</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>Find any dropdown menu on a public site. Use Force state → <code>:hover</code> to freeze it open. Inspect one of the options. Write a locator for that option.</p>
+
+  <hr>
+
+  <h2>The Problem This Solves</h2>
+  <p>Dropdown menus vanish the moment you move your mouse away from them. Without Force state, you can never inspect the child elements because they disappear before you can click on them in the Elements panel.</p>
+  <p>Force state freezes the hover state — the dropdown stays open while you inspect.</p>
+
+  <hr>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>Open a site with a hoverable dropdown nav (e.g. a retail site, news site, or government site)</li>
+    <li>Open DevTools → Elements panel</li>
+    <li>Use the Inspect arrow to click on the nav item that has a dropdown</li>
+    <li>In the Elements panel, right-click that element</li>
+    <li>Choose <strong>Force state → :hover</strong></li>
+    <li>The dropdown should now appear and stay open on the page</li>
+    <li>Use the Inspect arrow to click one of the dropdown options</li>
+    <li>Read its tag, class, ID, and any data attributes</li>
+    <li>Write a selector for it and test it in the Console</li>
+  </ol>
+
+  <hr>
+
+  <h2>Your Findings</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Your Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Website used</td><td></td></tr>
+      <tr><td>Nav item hovered (parent)</td><td></td></tr>
+      <tr><td>Dropdown option inspected</td><td></td></tr>
+      <tr><td>Tag of the option element</td><td></td></tr>
+      <tr><td>Attributes found (id / class / data-*)</td><td></td></tr>
+      <tr><td>Selector written</td><td></td></tr>
+      <tr><td>Console result (count)</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>What to Look For in the Dropdown</h2>
+  <ul>
+    <li>Does each option have a <code>data-testid</code> or <code>id</code>? → Use it</li>
+    <li>Does each option have an <code>href</code>? → Can scope by URL path</li>
+    <li>Is the text unique per option? → XPATH text match works well here</li>
+    <li>Are the classes auto-generated? → Avoid them</li>
+  </ul>
+
+  <hr>
+
+  <h2>Example Selectors for a Dropdown Option</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Approach</th>
+        <th>Example</th>
+        <th>Stability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>data-testid</td>
+        <td><code>[data-testid="nav-sport"]</code></td>
+        <td>✅ Best</td>
+      </tr>
+      <tr>
+        <td>href attribute</td>
+        <td><code>a[href="/sport"]</code></td>
+        <td>✅ Good</td>
+      </tr>
+      <tr>
+        <td>XPATH text match</td>
+        <td><code>//a[text()="Sport"]</code> scoped to nav</td>
+        <td>✅ Good if text is unique</td>
+      </tr>
+      <tr>
+        <td>Auto-generated class</td>
+        <td><code>.sc-28ec2f00-4.czTLCi</code></td>
+        <td>❌ Avoid</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Force state is only available in the Elements panel — right-click the element in the HTML tree</li>
+    <li>It works on any element, not just nav items — use it on any element whose interesting state disappears on mouse-out</li>
+    <li>Once you write the locator, test it in the Console while the state is still forced</li>
+    <li>This is a real skill — many testers give up on dropdown inspection and use bad locators because they didn't know about Force state</li>
+  </ul>
+
+</body>
+</html>

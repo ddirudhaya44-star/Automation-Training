@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill A · Selector Precision Hunt</title>
+</head>
+<body>
+
+  <h1>Drill A · Selector Precision Hunt</h1>
+  <p><strong>Duration:</strong> ~30 minutes</p>
+  <p>Open a public website. Pick 10 elements across the page. For each one, write a CSS or XPATH selector that returns exactly 1 result in the Console. Then ask AI to review your picks for stability.</p>
+
+  <hr>
+
+  <h2>The Rule</h2>
+  <p>A selector must return <strong>exactly 1 result</strong> when tested with <code>$$()</code> or <code>$x()</code> in the DevTools Console. No more, no less.</p>
+
+  <hr>
+
+  <h2>Your 10 Elements</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Element Description</th>
+        <th>Selector Written</th>
+        <th>Type (CSS/XPATH)</th>
+        <th>Count Returned</th>
+        <th>Stable? (Y/N)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>9</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>AI Review Prompt</h2>
+  <p>Once you have your 10 selectors, ask AI:</p>
+  <blockquote>
+    <em>"I wrote these selectors on [website]. Review each one for stability — would it break if the page was redesigned? Suggest a more stable alternative if needed."</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>Stability Checklist</h2>
+  <p>When reviewing your selectors, ask yourself:</p>
+  <ul>
+    <li>Does it rely on a positional index like <code>nth-child</code> or <code>[2]</code>? → Fragile</li>
+    <li>Does it use an auto-generated class like <code>sc-28ec2f00-3</code>? → Fragile</li>
+    <li>Does it use <code>id</code>, <code>data-testid</code>, <code>name</code>, or <code>aria-label</code>? → Stable</li>
+    <li>Is it short enough to read at a glance? → Good sign</li>
+    <li>Would it still work if a wrapper div was added around the element? → Test it</li>
+  </ul>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>The goal is 1 result — not "close to 1" or "it works today"</li>
+    <li>Stable attributes are those tied to function, not layout or style</li>
+    <li>After this drill you should have 10 selectors you'd be comfortable putting in a real test</li>
+  </ul>
+
+</body>
+</html>
