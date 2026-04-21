@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill B · Broken Script Hunt</title>
+</head>
+<body>
+
+  <h1>Drill B · Broken Script Hunt</h1>
+  <p><strong>Duration:</strong> ~10 minutes</p>
+  <p>Ask AI for a 10-line Playwright script with one subtle mistake. Do not ask AI what the mistake is. Find it yourself first.</p>
+
+  <hr>
+
+  <h2>The Prompt to Use</h2>
+  <blockquote>
+    <em>"Write a 10-line Playwright Python script with one subtle mistake. The script should open a page, read its title, and take a screenshot. Do not tell me which line has the mistake."</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>Common Mistake Types to Hunt For</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Mistake Type</th>
+        <th>What to Look For</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Wrong import</td>
+        <td>Importing <code>async_playwright</code> but using sync syntax (or vice versa)</td>
+      </tr>
+      <tr>
+        <td>Missing browser close</td>
+        <td>No <code>browser.close()</code> at the end</td>
+      </tr>
+      <tr>
+        <td>Wrong method name</td>
+        <td><code>page.open()</code> instead of <code>page.goto()</code>, or <code>page.get_title()</code> instead of <code>page.title()</code></td>
+      </tr>
+      <tr>
+        <td>Indentation error</td>
+        <td>Code inside the <code>with</code> block that should be outside, or vice versa</td>
+      </tr>
+      <tr>
+        <td>Screenshot before navigate</td>
+        <td><code>page.screenshot()</code> called before <code>page.goto()</code></td>
+      </tr>
+      <tr>
+        <td>headless typo</td>
+        <td><code>headless="False"</code> (string) instead of <code>headless=False</code> (boolean)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Your Script (paste here)</h2>
+  <pre><code>
+
+
+
+  </code></pre>
+
+  <hr>
+
+  <h2>Your Findings</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Line #</th>
+        <th>Suspected Mistake</th>
+        <th>Why You Think It's Wrong</th>
+        <th>Confirmed by AI? (Y/N)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Subtle mistakes often look correct at first glance — slow down and read each line deliberately</li>
+    <li>The mistake is usually on one of the method names, argument types, or the structure of the <code>with</code> block</li>
+    <li>If you spotted it without running the script, that's the skill you're building</li>
+  </ul>
+
+</body>
+</html>

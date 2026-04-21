@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 04 · Headed vs Headless Mode</title>
+</head>
+<body>
+
+  <h1>Prompt 04 · Headed vs Headless Mode</h1>
+  <p><strong>Prompt:</strong> "When should I use headed mode vs headless mode?"</p>
+
+  <hr>
+
+  <h2>The Two Modes</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Mode</th>
+        <th>Code</th>
+        <th>What Happens</th>
+        <th>Speed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Headed</strong></td>
+        <td><code>headless=False</code></td>
+        <td>A real browser window opens. You can watch every step.</td>
+        <td>Slower</td>
+      </tr>
+      <tr>
+        <td><strong>Headless</strong></td>
+        <td><code>headless=True</code> (default)</td>
+        <td>No window. Browser runs silently in the background.</td>
+        <td>Faster</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>When to Use Each</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Situation</th>
+        <th>Mode</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Writing a new script</td>
+        <td>Headed</td>
+        <td>You can see what the browser is doing and catch mistakes immediately</td>
+      </tr>
+      <tr>
+        <td>Debugging a failing test</td>
+        <td>Headed</td>
+        <td>Watch exactly where it breaks</td>
+      </tr>
+      <tr>
+        <td>Learning Playwright</td>
+        <td>Headed</td>
+        <td>Seeing the automation in action builds understanding</td>
+      </tr>
+      <tr>
+        <td>Running tests in CI/CD (GitHub Actions, Jenkins)</td>
+        <td>Headless</td>
+        <td>Servers have no screen — headless is required</td>
+      </tr>
+      <tr>
+        <td>Running a large test suite</td>
+        <td>Headless</td>
+        <td>No window overhead means faster execution</td>
+      </tr>
+      <tr>
+        <td>Scheduled / unattended runs</td>
+        <td>Headless</td>
+        <td>No one is watching a screen — no need for one</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Rule of Thumb</h2>
+  <blockquote>
+    <em>Start in headed mode while building and debugging. Switch to headless once the script works reliably.</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>Slow Motion for Debugging</h2>
+  <p>In headed mode, you can slow each action down to follow what's happening:</p>
+  <pre><code>browser = p.chromium.launch(headless=False, slow_mo=500)  # 500ms pause between actions</code></pre>
+  <p>Reduce <code>slow_mo</code> as you gain confidence. Remove it entirely for production runs.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Headless is the default — if you don't set <code>headless=False</code>, no window appears</li>
+    <li>Headed mode is a debugging tool, not the production setting</li>
+    <li><code>slow_mo</code> slows every action by N milliseconds — useful when the browser moves too fast to follow</li>
+    <li>CI/CD pipelines always run headless</li>
+  </ul>
+
+</body>
+</html>

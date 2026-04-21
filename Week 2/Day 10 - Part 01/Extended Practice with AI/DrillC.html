@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill C · Headed / Headless Decision</title>
+</head>
+<body>
+
+  <h1>Drill C · Headed / Headless Decision</h1>
+  <p><strong>Duration:</strong> ~10 minutes</p>
+  <p>Ask AI for 5 automation scenarios. For each one, decide whether it should run headed or headless — and justify your choice before checking with AI.</p>
+
+  <hr>
+
+  <h2>The Prompt to Use</h2>
+  <blockquote>
+    <em>"Give me 5 different automation scenarios. For each one I will decide whether to run headed or headless. Don't give me the answers yet."</em>
+  </blockquote>
+
+  <hr>
+
+  <h2>The Decision Rule</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Run Headed when...</th>
+        <th>Run Headless when...</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>You are writing or debugging a script</td>
+        <td>The script is finished and working</td>
+      </tr>
+      <tr>
+        <td>Something is failing and you need to see why</td>
+        <td>Running in a CI/CD pipeline (no screen available)</td>
+      </tr>
+      <tr>
+        <td>You are learning and want to watch the automation</td>
+        <td>Running a large batch of tests that need to be fast</td>
+      </tr>
+      <tr>
+        <td>The page has visual behaviour you need to observe</td>
+        <td>Running on a schedule / unattended</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Your Decisions</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Scenario (paste from AI)</th>
+        <th>Your Choice (Headed / Headless)</th>
+        <th>Your Justification</th>
+        <th>AI Agrees? (Y/N)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>There is rarely one right answer — context matters. Justify your reasoning.</li>
+    <li>When in doubt: headed for development, headless for deployment</li>
+    <li>If AI disagrees with you, ask it to explain why — sometimes the context changes the answer</li>
+  </ul>
+
+</body>
+</html>

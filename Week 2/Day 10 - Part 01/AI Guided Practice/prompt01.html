@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 01 · Explain a Playwright Script Line by Line</title>
+</head>
+<body>
+
+  <h1>Prompt 01 · Explain a Playwright Script Line by Line</h1>
+  <p><strong>Prompt:</strong> "Explain this Playwright script line by line." Then paste the minimal example below.</p>
+
+  <hr>
+
+  <h2>The Script</h2>
+  <pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://example.com")
+    print(page.title())
+    browser.close()</code></pre>
+
+  <hr>
+
+  <h2>Line-by-Line Breakdown</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Line</th>
+        <th>Code</th>
+        <th>What It Does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>from playwright.sync_api import sync_playwright</code></td>
+        <td>Imports the synchronous Playwright API. "sync" means lines run one at a time, in order.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>with sync_playwright() as p:</code></td>
+        <td>Starts Playwright and assigns it to <code>p</code>. The <code>with</code> block ensures everything shuts down cleanly — even if an error occurs.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>browser = p.chromium.launch(headless=False)</code></td>
+        <td>Opens a Chromium (Chrome-based) browser. <code>headless=False</code> means you see the window on screen.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>page = browser.new_page()</code></td>
+        <td>Opens a new tab inside the browser. All actions happen on this <code>page</code> object.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>page.goto("https://example.com")</code></td>
+        <td>Navigates the tab to the URL. Waits for the page to load before moving on.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><code>print(page.title())</code></td>
+        <td>Reads the <code>&lt;title&gt;</code> tag from the page and prints it to the terminal.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><code>browser.close()</code></td>
+        <td>Closes the browser. Always required — open browser processes waste memory.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Concepts</h2>
+  <ul>
+    <li><strong>sync_playwright</strong> — synchronous mode: lines run in order, one at a time. Easier to follow than async.</li>
+    <li><strong>with block</strong> — automatically cleans up resources even if the script crashes midway.</li>
+    <li><strong>headless=False</strong> — you see the browser window. Good for learning and debugging.</li>
+    <li><strong>page.goto()</strong> — waits for the page to finish loading before the next line runs.</li>
+  </ul>
+
+  <hr>
+
+  <h2>What to Watch For</h2>
+  <ul>
+    <li>If <code>browser.close()</code> is missing, the browser process stays running in the background.</li>
+    <li>The <code>with</code> block is the safer pattern — it closes everything even if <code>browser.close()</code> is forgotten.</li>
+    <li>AI sometimes writes this without the <code>with</code> block — both work, but <code>with</code> is safer.</li>
+  </ul>
+
+</body>
+</html>
