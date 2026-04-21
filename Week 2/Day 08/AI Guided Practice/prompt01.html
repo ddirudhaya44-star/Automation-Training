@@ -1,0 +1,82 @@
+# "Explain these XPATH expressions in plain English: //input[@name='search'], //a[text()='Login'], //label[text()='Email']/following-sibling::input, //button[normalize-space()='Save']."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 01 · XPATH Expressions in Plain English</title>
+</head>
+<body>
+
+  <h1>Prompt 01 · XPATH Expressions in Plain English</h1>
+  <p><strong>Prompt:</strong> "Explain these XPATH expressions in plain English: <code>//input[@name='search']</code>, <code>//a[text()='Login']</code>, <code>//label[text()='Email']/following-sibling::input</code>, <code>//button[normalize-space()='Save']</code>."</p>
+
+  <hr>
+
+  <h2>The Expressions Explained</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>XPATH</th>
+        <th>Plain English</th>
+        <th>Notes for Testing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>//input[@name='search']</code></td>
+        <td>Find any <code>&lt;input&gt;</code> element anywhere in the document whose <code>name</code> attribute is exactly <code>search</code>.</td>
+        <td>Reliable — <code>name</code> is tied to form submission logic and rarely changes. CSS equivalent: <code>input[name='search']</code> — prefer CSS here.</td>
+      </tr>
+      <tr>
+        <td><code>//a[text()='Login']</code></td>
+        <td>Find any <code>&lt;a&gt;</code> (link) element anywhere in the document whose visible text is exactly <code>Login</code>.</td>
+        <td>This is XPATH's killer feature — CSS cannot match by visible text. Only works if the text is <em>exactly</em> "Login" with no extra spaces.</td>
+      </tr>
+      <tr>
+        <td><code>//label[text()='Email']/following-sibling::input</code></td>
+        <td>Find a <code>&lt;label&gt;</code> whose text is <code>Email</code>, then move to its next sibling that is an <code>&lt;input&gt;</code>.</td>
+        <td>Tree navigation — CSS cannot walk to a sibling. Use this when the input has no useful attributes of its own but its label is descriptive.</td>
+      </tr>
+      <tr>
+        <td><code>//button[normalize-space()='Save']</code></td>
+        <td>Find any <code>&lt;button&gt;</code> whose visible text, after stripping leading/trailing whitespace, equals <code>Save</code>.</td>
+        <td><code>normalize-space()</code> makes this robust against extra spaces or line breaks in the HTML source. Safer than <code>text()='Save'</code> on real pages.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Live Examples</h2>
+  <p>These elements match each expression above:</p>
+
+  <input type="text" name="search" placeholder="Search..." />
+  <br><br>
+
+  <a href="/login">Login</a>
+  <br><br>
+
+  <div>
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email" />
+  </div>
+  <br>
+
+  <button type="submit">  Save  </button>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><code>//</code> means "search anywhere in the document" — always prefer this over absolute paths</li>
+    <li><code>@attribute</code> — the <code>@</code> symbol targets an attribute</li>
+    <li><code>text()='value'</code> — exact text match; XPATH-only feature</li>
+    <li><code>/following-sibling::tag</code> — moves to the next sibling of the same parent</li>
+    <li><code>normalize-space()</code> — strips whitespace before matching; use it by default on text matches</li>
+  </ul>
+
+</body>
+</html>

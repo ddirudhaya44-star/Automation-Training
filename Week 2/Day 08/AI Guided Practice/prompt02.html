@@ -1,0 +1,89 @@
+# "Show me one good text-based XPATH and one bad absolute XPATH. Explain why one is brittle."
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 02 · Good vs Bad XPATH</title>
+</head>
+<body>
+
+  <h1>Prompt 02 · Good vs Bad XPATH</h1>
+  <p><strong>Prompt:</strong> "Show me one good text-based XPATH and one bad absolute XPATH. Explain why one is brittle."</p>
+
+  <hr>
+
+  <h2>The Element</h2>
+  <p>A submit button inside a login form:</p>
+
+  <pre><code>&lt;form id="login-form"&gt;
+  &lt;input type="email" name="email" placeholder="Email" /&gt;
+  &lt;input type="password" name="password" placeholder="Password" /&gt;
+  &lt;button type="submit"&gt;Sign In&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+  <hr>
+
+  <h2>Two Ways to Select It</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>XPATH</th>
+        <th>What It Targets</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>✅ Good</td>
+        <td><code>//button[normalize-space()='Sign In']</code></td>
+        <td>Any button anywhere in the document whose text is "Sign In"</td>
+      </tr>
+      <tr>
+        <td>❌ Bad</td>
+        <td><code>/html/body/div[1]/div[2]/section/form/button</code></td>
+        <td>The button reached by following an exact path of ancestors from the root</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Why the Bad One Breaks</h2>
+
+  <h3>The brittle path: <code>/html/body/div[1]/div[2]/section/form/button</code></h3>
+  <ul>
+    <li>It depends on the button being the <em>first</em> div, inside the <em>second</em> div, inside a section — exact positions, in order</li>
+    <li>A developer adds a cookie banner above the page → <code>div[1]</code> is now the banner, <code>div[2]</code> shifts → selector breaks</li>
+    <li>A layout refactor wraps the form in an extra <code>&lt;div&gt;</code> → the path no longer matches</li>
+    <li>This is exactly what the browser's "Copy XPath" button gives you — <strong>never use it directly in a test</strong></li>
+  </ul>
+
+  <h3>The good path: <code>//button[normalize-space()='Sign In']</code></h3>
+  <ul>
+    <li>Doesn't care where in the document the button lives</li>
+    <li>Matches by visible text — the thing a user actually reads</li>
+    <li>Only breaks if the button's text changes, which is a real business change worth knowing about</li>
+    <li><code>normalize-space()</code> makes it immune to accidental extra whitespace in the HTML</li>
+  </ul>
+
+  <hr>
+
+  <h2>The Rule</h2>
+  <p>Never start an XPATH with <code>/html/body/...</code>. Always start with <code>//</code>. Let the expression describe <em>what</em> the element is, not <em>where</em> it sits in the tree.</p>
+
+  <hr>
+
+  <h2>Live Example</h2>
+  <form id="login-form">
+    <input type="email" name="email" placeholder="Email" /><br><br>
+    <input type="password" name="password" placeholder="Password" /><br><br>
+    <button type="submit">Sign In</button>
+  </form>
+
+  <p>Test in DevTools Console: <code>$x("//button[normalize-space()='Sign In']")</code> — should return exactly 1 element.</p>
+
+</body>
+</html>

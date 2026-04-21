@@ -1,0 +1,108 @@
+# "Rewrite this absolute XPATH as a relative, stable version: /html/body/div[2]/main/section/form/button"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 04 · Absolute to Relative XPATH</title>
+</head>
+<body>
+
+  <h1>Prompt 04 · Absolute to Relative XPATH</h1>
+  <p><strong>Prompt:</strong> "Rewrite this absolute XPATH as a relative, stable version: <code>/html/body/div[2]/main/section/form/button</code>."</p>
+
+  <hr>
+
+  <h2>The Broken Absolute Path</h2>
+  <pre><code>/html/body/div[2]/main/section/form/button</code></pre>
+
+  <p>This says: "Start at the root. Go into <code>&lt;html&gt;</code>, then <code>&lt;body&gt;</code>, then the <em>second</em> <code>&lt;div&gt;</code>, then <code>&lt;main&gt;</code>, then <code>&lt;section&gt;</code>, then <code>&lt;form&gt;</code>, then <code>&lt;button&gt;</code>."</p>
+  <p>Every step is a fragile assumption about layout. One new <code>&lt;div&gt;</code> anywhere above and the whole path fails.</p>
+
+  <hr>
+
+  <h2>The Rewrite Process</h2>
+
+  <p>Ask yourself four questions about the target element:</p>
+  <ol>
+    <li>Does the <code>&lt;button&gt;</code> have a <code>data-test-id</code>, <code>id</code>, or <code>aria-label</code>? → Use that directly.</li>
+    <li>Does it have a stable <code>type</code> and unique text? → Use text matching.</li>
+    <li>Is the parent <code>&lt;form&gt;</code> identifiable? → Scope to the form.</li>
+    <li>What is the button actually doing? → That meaning is your locator.</li>
+  </ol>
+
+  <hr>
+
+  <h2>Rewrite Options — Best to Acceptable</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>XPATH</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>✅ Best</td>
+        <td><code>//button[@data-test-id='submit-btn']</code></td>
+        <td>Test attribute — purpose-built, nothing else to change</td>
+      </tr>
+      <tr>
+        <td>✅ Good</td>
+        <td><code>//button[normalize-space()='Register']</code></td>
+        <td>Text-based — readable and meaningful</td>
+      </tr>
+      <tr>
+        <td>✅ Good</td>
+        <td><code>//form[@id='register-form']//button[@type='submit']</code></td>
+        <td>Scoped to the form; type attribute is stable</td>
+      </tr>
+      <tr>
+        <td>⚠️ Acceptable</td>
+        <td><code>//section//form//button[@type='submit']</code></td>
+        <td>Loses the absolute position; still relies on form structure</td>
+      </tr>
+      <tr>
+        <td>❌ Avoid</td>
+        <td><code>/html/body/div[2]/main/section/form/button</code></td>
+        <td>Original — position-based, breaks on any layout change</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Live Example — The Page Being Targeted</h2>
+
+  <div>
+    <main>
+      <section>
+        <form id="register-form">
+          <input type="text" name="username" placeholder="Username" /><br><br>
+          <input type="email" name="email" placeholder="Email" /><br><br>
+          <button type="submit" data-test-id="submit-btn">Register</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <p>Test in DevTools Console:</p>
+  <pre><code>$x("//button[@data-test-id='submit-btn']")     // returns 1
+$x("//button[normalize-space()='Register']")    // returns 1
+$x("/html/body/div[2]/main/section/form/button") // likely returns 0 — wrong position</code></pre>
+
+  <hr>
+
+  <h2>The Pattern to Remember</h2>
+  <ul>
+    <li>Drop everything from <code>/html/body</code> down to the first meaningful landmark</li>
+    <li>Find the element's own stable attribute (test ID, type, aria-label) or its visible text</li>
+    <li>If needed, scope to the nearest meaningful parent — a named form, a section with an ID</li>
+    <li>The result should be readable in one glance</li>
+  </ul>
+
+</body>
+</html>

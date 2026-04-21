@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill D · XPATH vs CSS Judgment</title>
+</head>
+<body>
+
+  <h1>Drill D · XPATH vs CSS Judgment</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>10 HTML elements are given below. For each, decide whether XPATH or CSS is the better locator choice, and write the locator. Make your own decision first, then read the suggested answer.</p>
+
+  <hr>
+
+  <!-- ===== 1 ===== -->
+  <h2>Element 1</h2>
+  <pre><code>&lt;button data-test-id="checkout-btn" type="submit"&gt;Checkout&lt;/button&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* CSS */
+[data-test-id="checkout-btn"]</code></pre>
+  <p><strong>Use CSS.</strong> The element has a purpose-built test attribute. CSS handles attribute selectors cleanly and is shorter to write. No need for XPATH here.</p>
+  <button data-test-id="checkout-btn" type="submit">Checkout</button>
+
+  <hr>
+
+  <!-- ===== 2 ===== -->
+  <h2>Element 2</h2>
+  <pre><code>&lt;a class="nav-link"&gt;Sign Out&lt;/a&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* XPATH */
+//a[normalize-space()='Sign Out']</code></pre>
+  <p><strong>Use XPATH.</strong> The only reliable locator is the visible text. CSS cannot match by text. <code>.nav-link</code> would match every nav link on the page.</p>
+  <a class="nav-link">Sign Out</a>
+
+  <hr>
+
+  <!-- ===== 3 ===== -->
+  <h2>Element 3</h2>
+  <pre><code>&lt;input type="search" id="site-search" aria-label="Search the site" /&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* CSS */
+#site-search
+/* or */
+input[aria-label="Search the site"]</code></pre>
+  <p><strong>Use CSS.</strong> Both the <code>id</code> and the <code>aria-label</code> are stable and accessible via CSS attribute selectors. XPATH would be longer with no benefit.</p>
+  <input type="search" id="site-search" aria-label="Search the site" />
+
+  <hr>
+
+  <!-- ===== 4 ===== -->
+  <h2>Element 4</h2>
+  <pre><code>&lt;div class="field"&gt;
+  &lt;label&gt;Confirm Password&lt;/label&gt;
+  &lt;input type="password" /&gt;
+&lt;/div&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator for the input before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* XPATH */
+//label[text()='Confirm Password']/following-sibling::input</code></pre>
+  <p><strong>Use XPATH.</strong> The input has no id, name, or aria-label — the only anchor is the label. CSS cannot navigate from a label to its sibling input.</p>
+  <div class="field">
+    <label>Confirm Password</label>
+    <input type="password" placeholder="Confirm your password" />
+  </div>
+
+  <hr>
+
+  <!-- ===== 5 ===== -->
+  <h2>Element 5</h2>
+  <pre><code>&lt;form id="checkout-form"&gt;
+  ...
+  &lt;button type="submit"&gt;Place Order&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* CSS */
+#checkout-form button[type="submit"]
+/* or XPATH — both acceptable */
+//form[@id='checkout-form']//button[@type='submit']</code></pre>
+  <p><strong>Either works.</strong> The form has a stable id, the button has a stable type. CSS is slightly shorter. If you prefer XPATH for consistency, the scoped version is equally readable. Avoid text matching here — you have stable attributes.</p>
+  <form id="checkout-form">
+    <input type="text" placeholder="Card number" /><br><br>
+    <button type="submit">Place Order</button>
+  </form>
+
+  <hr>
+
+  <!-- ===== 6 ===== -->
+  <h2>Element 6</h2>
+  <pre><code>&lt;span class="status-badge"&gt;Shipped&lt;/span&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* XPATH */
+//span[normalize-space()='Shipped']</code></pre>
+  <p><strong>Use XPATH.</strong> The class <code>status-badge</code> is shared by all status badges (Pending, Shipped, Delivered). The text is the only differentiator. CSS cannot match by text.</p>
+  <span class="status-badge">Shipped</span>
+
+  <hr>
+
+  <!-- ===== 7 ===== -->
+  <h2>Element 7</h2>
+  <pre><code>&lt;input type="checkbox" name="agree_terms" id="terms-checkbox" /&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* CSS */
+#terms-checkbox
+/* or */
+input[name="agree_terms"]</code></pre>
+  <p><strong>Use CSS.</strong> Both the <code>id</code> and the <code>name</code> are stable attributes. CSS is cleaner and shorter here.</p>
+  <input type="checkbox" name="agree_terms" id="terms-checkbox" />
+  <label for="terms-checkbox">I agree to the Terms and Conditions</label>
+
+  <hr>
+
+  <!-- ===== 8 ===== -->
+  <h2>Element 8</h2>
+  <pre><code>&lt;div class="error-message"&gt;
+  Invalid email address.
+&lt;/div&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* XPATH — to assert the message text */
+//div[normalize-space()='Invalid email address.']
+/* CSS — to assert the element exists */
+.error-message</code></pre>
+  <p><strong>Depends on the goal.</strong> If you want to assert the element is visible, CSS <code>.error-message</code> is fine if the class is unique. If you want to assert the exact error text, XPATH text matching is needed.</p>
+  <div class="error-message">
+    Invalid email address.
+  </div>
+
+  <hr>
+
+  <!-- ===== 9 ===== -->
+  <h2>Element 9</h2>
+  <pre><code>&lt;article data-test-id="blog-post-42"&gt;
+  &lt;h2&gt;How to Write Stable Locators&lt;/h2&gt;
+  &lt;button class="btn"&gt;Read More&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator for the Read More button before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* CSS */
+[data-test-id="blog-post-42"] .btn
+/* or XPATH */
+//article[@data-test-id='blog-post-42']//button[normalize-space()='Read More']</code></pre>
+  <p><strong>CSS wins for the button.</strong> The article has a test ID — scope to it in CSS, then select the button inside. XPATH is only needed here if there are multiple buttons in the article and text matching is required to distinguish them.</p>
+  <article data-test-id="blog-post-42">
+    <h2>How to Write Stable Locators</h2>
+    <button class="btn">Read More</button>
+  </article>
+
+  <hr>
+
+  <!-- ===== 10 ===== -->
+  <h2>Element 10</h2>
+  <pre><code>&lt;button type="button"&gt;
+  &lt;svg aria-hidden="true"&gt;...&lt;/svg&gt;
+  Delete Account
+&lt;/button&gt;</code></pre>
+  <h3>Your verdict</h3>
+  <p><em>(XPATH or CSS? Write the locator before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>/* XPATH */
+//button[contains(., 'Delete Account')]</code></pre>
+  <p><strong>Use XPATH.</strong> The button contains an SVG child element plus a text node. <code>text()='Delete Account'</code> would fail because the text node is a child of the button alongside the SVG. Using <code>.</code> (the full string value of the element including all descendants) with <code>contains()</code> correctly matches the visible text.</p>
+  <button type="button">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="none"/></svg>
+    Delete Account
+  </button>
+
+  <hr>
+
+  <h2>Decision Guide</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Situation</th>
+        <th>Use</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Has id, data-test-id, name, or aria-label</td>
+        <td>CSS</td>
+        <td>Shorter, faster, equally stable</td>
+      </tr>
+      <tr>
+        <td>Only locatable by visible text</td>
+        <td>XPATH</td>
+        <td>CSS cannot match text</td>
+      </tr>
+      <tr>
+        <td>Need to locate via label or sibling</td>
+        <td>XPATH</td>
+        <td>CSS cannot navigate siblings upward or laterally</td>
+      </tr>
+      <tr>
+        <td>Need to walk to a parent or ancestor</td>
+        <td>XPATH</td>
+        <td>CSS has no parent selector</td>
+      </tr>
+      <tr>
+        <td>Button with mixed content (SVG + text)</td>
+        <td>XPATH with <code>contains(., '...')</code></td>
+        <td><code>text()=</code> only matches pure text nodes</td>
+      </tr>
+      <tr>
+        <td>Asserting an error message's exact text</td>
+        <td>XPATH</td>
+        <td>CSS can find the element, not verify its content</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
