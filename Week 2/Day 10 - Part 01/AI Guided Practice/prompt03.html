@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 03 · Smallest Useful Playwright Example</title>
+</head>
+<body>
+
+  <h1>Prompt 03 · Smallest Useful Playwright Example</h1>
+  <p><strong>Prompt:</strong> "Show me the smallest useful Playwright example for opening a page and reading its title."</p>
+
+  <hr>
+
+  <h2>The Script</h2>
+  <pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://example.com")
+    print(page.title())
+    browser.close()</code></pre>
+
+  <hr>
+
+  <h2>Why This Is the Smallest Useful Script</h2>
+  <ul>
+    <li>It does something real — opens a page and reads from it</li>
+    <li>It has a clear start (launch browser) and a clean end (close browser)</li>
+    <li>Every line has a purpose — nothing is decoration</li>
+    <li>It can be extended into a real test by adding one assertion after <code>print()</code></li>
+  </ul>
+
+  <hr>
+
+  <h2>Making It a Real Test</h2>
+  <pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://example.com")
+    assert "Example" in page.title()
+    browser.close()
+
+print("Test passed.")</code></pre>
+
+  <hr>
+
+  <h2>What You Can Swap Out</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Change</th>
+        <th>How</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Different URL</td>
+        <td>Replace <code>"https://example.com"</code> with any URL</td>
+      </tr>
+      <tr>
+        <td>Different browser</td>
+        <td>Replace <code>p.chromium</code> with <code>p.firefox</code> or <code>p.webkit</code></td>
+      </tr>
+      <tr>
+        <td>Run without a window</td>
+        <td>Change <code>headless=False</code> to <code>headless=True</code></td>
+      </tr>
+      <tr>
+        <td>Save a screenshot</td>
+        <td>Add <code>page.screenshot(path="out.png")</code> before <code>browser.close()</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>7 lines is all you need to automate a real browser action</li>
+    <li><code>page.title()</code> returns a string — use it in assertions or print it to verify</li>
+    <li>Always close the browser — open browser processes eat memory</li>
+  </ul>
+
+</body>
+</html>

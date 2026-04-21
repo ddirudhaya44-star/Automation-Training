@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 · Hands-On Tasks · Playwright Intro</title>
+</head>
+<body>
+
+  <h1>Day 10 · Hands-On Tasks · Playwright Intro</h1>
+
+  <hr>
+
+  <h2>Task 01 · Install Playwright</h2>
+  <p>Run both commands in your terminal:</p>
+  <pre><code>pip install playwright
+playwright install chromium</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Command</th><th>Output (success message)</th><th>Done?</th></tr></thead>
+    <tbody>
+      <tr><td><code>pip install playwright</code></td><td></td><td></td></tr>
+      <tr><td><code>playwright install chromium</code></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 02 · Create and Run the Minimal Script</h2>
+  <p>Create a file called <code>open_page.py</code> and paste the script below. Run it with <code>python open_page.py</code>. A browser window should open and close.</p>
+  <pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://example.com")
+    print(page.title())
+    browser.close()</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Did the browser open?</th><th>Title printed in terminal</th><th>Browser closed cleanly?</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 03 · Change the URL</h2>
+  <p>Replace <code>"https://example.com"</code> with a different public URL. Run again. Note the new title.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>URL Used</th><th>Title Printed</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 04 · Add a Screenshot</h2>
+  <p>Add this line before <code>browser.close()</code>:</p>
+  <pre><code>page.screenshot(path="out.png")</code></pre>
+  <p>Run the script. Verify that <code>out.png</code> appears in the same folder as your script.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>File Created?</th><th>Screenshot Looks Correct?</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 05 · Switch to Headless</h2>
+  <p>Change <code>headless=False</code> to <code>headless=True</code> and run again. Note what is different.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Did a window appear?</th><th>Did the script still complete?</th><th>What was different?</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 06 · Try wait_for_load_state</h2>
+  <p>Add this line after <code>page.goto(...)</code>:</p>
+  <pre><code>page.wait_for_load_state("networkidle")</code></pre>
+  <p>Run the script on a heavier site (e.g. <a href="https://www.bbc.com" target="_blank">bbc.com</a>). Note if it feels slower to complete.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Site Used</th><th>Did It Wait Longer?</th><th>Screenshot Captured Correctly?</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Task 07 · Ask AI to Explain Your Script</h2>
+  <p>Paste your current <code>open_page.py</code> into AI and ask: <em>"Explain this Playwright script in plain English, line by line."</em></p>
+  <p>Note anything AI explains that you didn't fully understand before.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Line You Didn't Fully Understand</th><th>AI's Explanation</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td></tr>
+      <tr><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Practice Page — Test Browser Objects Here</h2>
+  <p>Open this file in the browser and use the Console to check these Playwright concepts:</p>
+
+  <nav id="site-nav">
+    <a href="/home">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+
+  <br>
+
+  <form id="search-form">
+    <input type="text" name="query" id="search-input" placeholder="Search..." />
+    <button type="submit" data-testid="search-btn">Search</button>
+  </form>
+
+  <br>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead><tr><th>Concept</th><th>Code to Try in Console</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Find the search input by ID</td>
+        <td><code>$$('#search-input')</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Find the search button by data-testid</td>
+        <td><code>$$('[data-testid="search-btn"]')</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Find the About link</td>
+        <td><code>$$('a[href="/about"]')</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Count all nav links</td>
+        <td><code>$$('#site-nav a').length</code></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

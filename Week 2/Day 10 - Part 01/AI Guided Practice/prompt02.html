@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 02 · browser vs context vs page</title>
+</head>
+<body>
+
+  <h1>Prompt 02 · browser vs context vs page</h1>
+  <p><strong>Prompt:</strong> "What is the difference between <code>browser</code>, <code>context</code>, and <code>page</code> in Playwright?"</p>
+
+  <hr>
+
+  <h2>The Hierarchy</h2>
+  <p>These three objects are nested — each lives inside the one above it.</p>
+  <pre><code>playwright
+    └── browser
+          └── context
+                └── page</code></pre>
+
+  <hr>
+
+  <h2>What Each One Is</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Object</th>
+        <th>Real-World Analogy</th>
+        <th>What It Controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>browser</code></td>
+        <td>Chrome running on your machine</td>
+        <td>The running browser process. Can launch Chromium, Firefox, or WebKit.</td>
+      </tr>
+      <tr>
+        <td><code>context</code></td>
+        <td>An incognito window — isolated from other windows</td>
+        <td>An isolated session with its own cookies, localStorage, and login state. Contexts don't share data with each other.</td>
+      </tr>
+      <tr>
+        <td><code>page</code></td>
+        <td>A single browser tab</td>
+        <td>One tab inside a context. This is where you navigate, click, fill forms, and take screenshots.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>With Context (Full Example)</h2>
+  <pre><code>with sync_playwright() as p:
+    browser = p.chromium.launch()
+    context = browser.new_context()   # isolated session
+    page = context.new_page()         # one tab
+    page.goto("https://example.com")
+    context.close()
+    browser.close()</code></pre>
+
+  <h2>Without Context (Shortcut)</h2>
+  <pre><code>with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()         # Playwright creates a default context silently
+    page.goto("https://example.com")
+    browser.close()</code></pre>
+
+  <hr>
+
+  <h2>When to Use Context Explicitly</h2>
+  <ul>
+    <li><strong>Testing logged-in vs logged-out</strong> — open two contexts with different login states</li>
+    <li><strong>Multi-user testing</strong> — each user gets their own isolated context</li>
+    <li><strong>Storage state</strong> — save login cookies from one context and reuse them in another</li>
+  </ul>
+
+  <p>For simple scripts: skip the explicit context and go <code>browser → page</code> directly.<br>
+  For real test suites: always use an explicit context for clean isolation between tests.</p>
+
+</body>
+</html>

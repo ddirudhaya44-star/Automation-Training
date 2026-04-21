@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 05 · page.wait_for_load_state networkidle</title>
+</head>
+<body>
+
+  <h1>Prompt 05 · page.wait_for_load_state('networkidle')</h1>
+  <p><strong>Prompt:</strong> "What does <code>page.wait_for_load_state('networkidle')</code> do and when is it useful?"</p>
+
+  <hr>
+
+  <h2>What It Does</h2>
+  <p><code>page.wait_for_load_state("networkidle")</code> pauses the script and waits until there have been no network requests for at least 500 milliseconds — then continues to the next line.</p>
+  <p>Plain English: it waits until the page stops fetching things from the network.</p>
+
+  <hr>
+
+  <h2>The Load States</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>What It Waits For</th>
+        <th>Use When</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>"load"</code></td>
+        <td>The page's <code>load</code> event fires (HTML + images done)</td>
+        <td>Simple, mostly static pages. This is the default for <code>page.goto()</code>.</td>
+      </tr>
+      <tr>
+        <td><code>"domcontentloaded"</code></td>
+        <td>HTML parsed, images/stylesheets not necessarily done</td>
+        <td>When you only care about the HTML structure being ready</td>
+      </tr>
+      <tr>
+        <td><code>"networkidle"</code></td>
+        <td>No network activity for 500ms</td>
+        <td>Pages that keep fetching data after the initial load</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>When networkidle Is Useful</h2>
+  <ul>
+    <li>Single-page apps (React, Vue, Angular) that load data after the page renders</li>
+    <li>Pages with lazy-loaded images or infinite scroll</li>
+    <li>Dashboards that fetch live data via API calls after rendering</li>
+    <li>After a form submission that triggers background requests</li>
+  </ul>
+
+  <hr>
+
+  <h2>Code Example</h2>
+  <pre><code>page.goto("https://example.com")
+page.wait_for_load_state("networkidle")   # wait until all background fetches settle
+# now safe to interact with dynamic content</code></pre>
+
+  <hr>
+
+  <h2>The Caution</h2>
+  <p><code>networkidle</code> can hang on pages with constant background activity — analytics pings, ads, live feeds. If the network never truly goes idle, the script times out.</p>
+  <p>For those cases, use a specific assertion instead:</p>
+  <pre><code>expect(page.get_by_text("Results loaded")).to_be_visible()</code></pre>
+  <p>This is more reliable — it waits for the specific thing you care about, not general network silence.</p>
+
+  <hr>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><code>networkidle</code> is useful for dynamic pages that keep loading after navigation</li>
+    <li>A targeted assertion is usually more reliable than waiting for network silence</li>
+    <li><code>page.goto()</code> already waits for <code>"load"</code> by default — <code>networkidle</code> is the extra wait for heavy pages</li>
+    <li>Never use <code>time.sleep()</code> as a substitute — that's a fixed wait regardless of what the page is actually doing</li>
+  </ul>
+
+</body>
+</html>
