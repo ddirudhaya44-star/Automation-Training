@@ -1,0 +1,118 @@
+# "What's the difference between nav a and nav > a? When does it matter?"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 05 · Descendant vs Direct Child</title>
+</head>
+<body>
+
+  <h1>Prompt 05 · Descendant vs Direct Child</h1>
+  <p><strong>Prompt:</strong> "What's the difference between <code>nav a</code> and <code>nav &gt; a</code>? When does it matter?"</p>
+
+  <hr>
+
+  <h2>The Short Answer</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Selector</th>
+        <th>Meaning</th>
+        <th>Matches</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>nav a</code></td>
+        <td>Any <code>&lt;a&gt;</code> anywhere <em>inside</em> a <code>&lt;nav&gt;</code>, at any depth</td>
+        <td>Links nested in lists, dropdowns, divs — everything</td>
+      </tr>
+      <tr>
+        <td><code>nav &gt; a</code></td>
+        <td>Only <code>&lt;a&gt;</code> elements that are <em>direct children</em> of <code>&lt;nav&gt;</code></td>
+        <td>Only links placed directly inside <code>&lt;nav&gt;</code>, not inside any wrapper</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Example 1 · Simple Nav (both selectors match the same things)</h2>
+
+  <pre><code>&lt;nav&gt;
+  &lt;a href="/home"&gt;Home&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+  &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+  <p>Here the links are direct children of <code>&lt;nav&gt;</code>, so both <code>nav a</code> and <code>nav &gt; a</code> match all three links. No difference.</p>
+
+  <hr>
+
+  <h2>Example 2 · Nav with a List (the selectors diverge)</h2>
+
+  <pre><code>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="has-dropdown"&gt;
+      &lt;a href="/products"&gt;Products&lt;/a&gt;
+      &lt;ul class="dropdown"&gt;
+        &lt;li&gt;&lt;a href="/products/shoes"&gt;Shoes&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/products/bags"&gt;Bags&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Selector</th>
+        <th>Matches</th>
+        <th>Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>nav a</code></td>
+        <td>Home, About, Products, Shoes, Bags — every link at any depth</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td><code>nav &gt; a</code></td>
+        <td>Nothing — there are no <code>&lt;a&gt;</code> elements directly inside <code>&lt;nav&gt;</code>; they are all inside <code>&lt;ul&gt; &gt; &lt;li&gt;</code></td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>When Does It Matter for Tests?</h2>
+
+  <ul>
+    <li><strong>Use <code>nav a</code></strong> when you want all links in the navigation regardless of how they are wrapped — useful for counting total nav links or checking that all expected destinations are present.</li>
+    <li><strong>Use <code>nav &gt; a</code></strong> only when you know the links are direct children of <code>&lt;nav&gt;</code> — this is rare in real apps, which usually use <code>&lt;ul&gt;</code> lists inside nav.</li>
+    <li><strong>The practical risk:</strong> writing <code>nav &gt; a</code> when the nav uses a list gives you zero matches — your test crashes with "element not found" and you spend time debugging something that was never a real locator in the first place.</li>
+  </ul>
+
+  <hr>
+
+  <h2>The Same Logic Applies Everywhere</h2>
+  <ul>
+    <li><code>form input</code> — any input anywhere inside the form</li>
+    <li><code>form &gt; input</code> — only inputs that are direct children of form (rare — inputs are usually inside <code>&lt;div&gt;</code> or <code>&lt;fieldset&gt;</code> wrappers)</li>
+    <li><code>ul li</code> — any list item, including nested lists</li>
+    <li><code>ul &gt; li</code> — only the top-level list items, not items inside a nested <code>&lt;ul&gt;</code></li>
+  </ul>
+
+  <hr>
+
+  <h2>Rule of Thumb</h2>
+  <p>Use <code>&gt;</code> only when you have a deliberate reason to exclude nested elements. Default to the space (descendant) — it is more resilient to layout changes.</p>
+
+</body>
+</html>

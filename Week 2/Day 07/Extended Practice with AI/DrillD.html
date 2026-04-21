@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill D · Scope Creep Detection</title>
+</head>
+<body>
+
+  <h1>Drill D · Scope Creep Detection</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>Start with a clean, minimal selector for a submit button inside a login form. Watch it get progressively worse as unnecessary specificity layers are added one by one. Then strip it back to the most stable form.</p>
+
+  <hr>
+
+  <h2>The Element</h2>
+  <pre><code>&lt;form data-type="login" id="login-form"&gt;
+  &lt;div class="form-wrapper"&gt;
+    &lt;div class="form-group mt-4"&gt;
+      &lt;div class="input-row d-flex"&gt;
+        &lt;button
+          type="submit"
+          class="btn btn-primary btn-lg w-100 mt-3 rounded"
+          data-test-id="login-submit"
+          aria-label="Sign in to your account"&gt;
+          Sign In
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+
+  <hr>
+
+  <h2>The Degradation — Watch It Get Worse</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>Selector</th>
+        <th>What Was Added</th>
+        <th>New Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Start (best)</td>
+        <td><code>[data-test-id="login-submit"]</code></td>
+        <td>—</td>
+        <td>None. Purpose-built test attribute. Nothing else on the page shares it.</td>
+      </tr>
+      <tr>
+        <td>Layer 1</td>
+        <td><code>form [data-test-id="login-submit"]</code></td>
+        <td>Added <code>form</code> parent</td>
+        <td>Low risk — scoping to any form is fine. But unnecessary since the ID is already unique.</td>
+      </tr>
+      <tr>
+        <td>Layer 2</td>
+        <td><code>form#login-form [data-test-id="login-submit"]</code></td>
+        <td>Added <code>#login-form</code> ID</td>
+        <td>Now depends on two attributes. If the form ID is ever removed or renamed, the selector breaks even though the button is still there.</td>
+      </tr>
+      <tr>
+        <td>Layer 3</td>
+        <td><code>form#login-form div.form-wrapper [data-test-id="login-submit"]</code></td>
+        <td>Added <code>div.form-wrapper</code></td>
+        <td>Now tied to a wrapper class. If a developer removes <code>form-wrapper</code> or renames it, the selector breaks.</td>
+      </tr>
+      <tr>
+        <td>Layer 4</td>
+        <td><code>form#login-form div.form-wrapper div.form-group &gt; div.input-row [data-test-id="login-submit"]</code></td>
+        <td>Added two more divs with direct child</td>
+        <td>Now tied to two intermediate divs and a direct-child combinator. Any layout refactor — adding a wrapper, splitting a row — breaks the selector.</td>
+      </tr>
+      <tr>
+        <td>Layer 5 (worst)</td>
+        <td><code>form#login-form div.form-wrapper div.form-group.mt-4 &gt; div.input-row.d-flex button.btn.btn-primary.btn-lg.w-100.mt-3.rounded[data-test-id="login-submit"]</code></td>
+        <td>Added utility classes to both intermediate divs and the button</td>
+        <td>Seven styling utility classes that change with any design update. The selector would break if spacing, sizing, colour, or layout classes are modified — even though the button still works perfectly.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Recovery — Strip It Back</h2>
+  <p>Starting from the worst version, remove layers one by one and explain what you are dropping and why it is safe to drop it.</p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Remove all utility classes from the button (<code>.btn.btn-primary.btn-lg.w-100.mt-3.rounded</code>)</td>
+        <td><code>form#login-form div.form-wrapper div.form-group.mt-4 &gt; div.input-row.d-flex button[data-test-id="login-submit"]</code></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Remove utility classes from divs (<code>.mt-4</code>, <code>.d-flex</code>)</td>
+        <td><code>form#login-form div.form-wrapper div.form-group &gt; div.input-row button[data-test-id="login-submit"]</code></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Remove intermediate wrapper divs — they carry no uniqueness</td>
+        <td><code>form#login-form button[data-test-id="login-submit"]</code></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Remove <code>form#login-form</code> — the test ID is already unique on the page</td>
+        <td><code>[data-test-id="login-submit"]</code></td>
+      </tr>
+      <tr>
+        <td>Done</td>
+        <td>Back to the original best form</td>
+        <td><code>[data-test-id="login-submit"]</code> ✅</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>The Pattern to Recognise</h2>
+  <ul>
+    <li>Scope creep happens gradually — each added layer seems harmless on its own</li>
+    <li>The question to ask at each layer: <em>"If I remove this, does the selector still find the right element?"</em></li>
+    <li>If yes — remove it. Every extra level is a future point of failure</li>
+    <li>A selector should contain only what is necessary to be unique. Nothing more</li>
+  </ul>
+
+</body>
+</html>

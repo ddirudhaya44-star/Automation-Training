@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill A · The Selector Rescue</title>
+</head>
+<body>
+
+  <h1>Drill A · The Selector Rescue</h1>
+  <p><strong>Duration:</strong> ~20 minutes</p>
+  <p>10 long, fragile CSS selectors are given below — each is 5+ levels deep and mixes style classes. Rewrite each one to be shorter and more stable, then read the suggested answer.</p>
+
+  <hr>
+
+  <!-- ===== 1 ===== --> 
+  <h2>Selector 1</h2>
+  <pre><code>body &gt; div.wrapper &gt; main.main-content &gt; section.hero &gt; div.hero-inner &gt; button.btn.btn-primary.btn-xl</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>section.hero button[type="submit"]
+/* or best: */
+[data-test-id="hero-cta"]</code></pre>
+  <p>Six levels collapsed to one scoped selector. The <code>body</code>, <code>div.wrapper</code>, <code>main</code>, and <code>div.hero-inner</code> wrappers add no uniqueness. Style classes on the button were replaced with a type attribute or test ID.</p>
+
+  <hr>
+
+  <!-- ===== 2 ===== -->
+  <h2>Selector 2</h2>
+  <pre><code>div.app &gt; div.layout &gt; aside.sidebar &gt; nav.sidebar-nav &gt; ul.nav-list &gt; li.nav-item &gt; a.nav-link.active</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>aside.sidebar a[aria-current="page"]
+/* or: */
+.sidebar-nav a.active</code></pre>
+  <p>The <code>active</code> class is state-based and fragile on its own, but combined with a stable parent (<code>aside.sidebar</code>) it narrows the scope enough. Using <code>aria-current="page"</code> is better — it is the accessible, semantic way to mark the current nav link.</p>
+
+  <hr>
+
+  <!-- ===== 3 ===== -->
+  <h2>Selector 3</h2>
+  <pre><code>body &gt; div#root &gt; div.App &gt; div.page-container &gt; form.login-form &gt; div.form-group &gt; input.form-control.form-control-lg</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>form.login-form input[name="email"]
+/* or: */
+input[aria-label="Email address"]</code></pre>
+  <p>Everything above <code>form.login-form</code> is boilerplate React app scaffolding. The <code>form-control</code> classes are Bootstrap utilities — swap them out. The <code>name</code> or <code>aria-label</code> on the input is stable.</p>
+
+  <hr>
+
+  <!-- ===== 4 ===== -->
+  <h2>Selector 4</h2>
+  <pre><code>header.site-header &gt; div.header-inner &gt; div.header-right &gt; div.user-menu &gt; button.user-menu-toggle.btn.rounded-full</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>header [data-test-id="user-menu-toggle"]
+/* or: */
+button[aria-label="Open user menu"]</code></pre>
+  <p>The header provides enough scope. The three intermediate divs and the styling classes on the button are all noise. An aria-label or test ID is the clean target.</p>
+
+  <hr>
+
+  <!-- ===== 5 ===== -->
+  <h2>Selector 5</h2>
+  <pre><code>div.product-grid &gt; div.product-card.card.shadow-sm.mb-4 &gt; div.card-body &gt; div.card-footer &gt; button.add-to-cart-btn.btn.btn-success</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>.product-card [data-test-id="add-to-cart"]
+/* or: */
+.product-card button[aria-label="Add to cart"]</code></pre>
+  <p>Scoped to <code>.product-card</code> for context. The button is reached with a descendant selector — no need to trace through <code>card-body</code> and <code>card-footer</code>. Style classes stripped.</p>
+
+  <hr>
+
+  <!-- ===== 6 ===== -->
+  <h2>Selector 6</h2>
+  <pre><code>main &gt; div.container &gt; div.row &gt; div.col-md-8 &gt; article.post &gt; div.post-body &gt; a.read-more.text-primary.fw-bold</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>article.post a[data-test-id="read-more"]
+/* or: */
+article.post a[aria-label^="Read more"]</code></pre>
+  <p>Grid classes (<code>container</code>, <code>row</code>, <code>col-md-8</code>) are pure layout — they change on responsive breakpoints. Typography classes on the link are fragile. The <code>article.post</code> parent scopes it well.</p>
+
+  <hr>
+
+  <!-- ===== 7 ===== -->
+  <h2>Selector 7</h2>
+  <pre><code>div.modal.show &gt; div.modal-dialog.modal-lg &gt; div.modal-content &gt; div.modal-footer &gt; button.btn.btn-danger.ms-2</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>.modal [data-test-id="confirm-delete"]
+/* or: */
+.modal-footer button[aria-label="Confirm delete"]</code></pre>
+  <p><code>modal-dialog</code>, <code>modal-content</code>, and sizing/spacing classes are framework boilerplate. A test ID or aria-label on the danger button is the real locator.</p>
+
+  <hr>
+
+  <!-- ===== 8 ===== -->
+  <h2>Selector 8</h2>
+  <pre><code>div.dashboard &gt; div.stats-row &gt; div.stat-card.card.p-3.shadow &gt; div.stat-card-body &gt; span.stat-value.fs-2.fw-bold.text-success</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>.stat-card [data-test-id="revenue-value"]
+/* or: */
+.stat-card .stat-value</code></pre>
+  <p>The typography utilities (<code>fs-2</code>, <code>fw-bold</code>, <code>text-success</code>) are the most fragile part — they change with design. The semantic class <code>stat-value</code> is the stable anchor, scoped to <code>.stat-card</code>.</p>
+
+  <hr>
+
+  <!-- ===== 9 ===== -->
+  <h2>Selector 9</h2>
+  <pre><code>form.checkout-form &gt; div.form-section &gt; div.form-row &gt; div.form-col.col-6 &gt; div.input-wrapper &gt; select.form-select.form-select-sm</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>form.checkout-form select[name="country"]
+/* or: */
+select[aria-label="Country"]</code></pre>
+  <p>All the grid and wrapper divs are layout noise. The <code>select</code> element's <code>name</code> attribute is tied to form submission — developers almost never change it.</p>
+
+  <hr>
+
+  <!-- ===== 10 ===== -->
+  <h2>Selector 10</h2>
+  <pre><code>div.search-results &gt; ul.results-list &gt; li.result-item.border-bottom.py-2 &gt; div.result-content &gt; div.result-actions &gt; button.save-btn.btn.btn-outline-secondary.btn-sm</code></pre>
+  <h3>Your rewrite</h3>
+  <p><em>(Write your version here before reading the answer)</em></p>
+  <h3>Suggested answer</h3>
+  <pre><code>.result-item [data-test-id="save-result"]
+/* or: */
+.result-item button[aria-label="Save result"]</code></pre>
+  <p>Scoped to <code>.result-item</code> — the meaningful unit. All spacing, border, and sizing utilities dropped. The button is reached directly with a test attribute or aria-label.</p>
+
+  <hr>
+
+  <h2>Patterns to Notice</h2>
+  <ul>
+    <li>Most long selectors contain 3–4 levels of pure layout scaffolding that can be cut entirely</li>
+    <li>Bootstrap and Tailwind utility classes (<code>mt-4</code>, <code>fs-2</code>, <code>col-6</code>) are never useful for locators</li>
+    <li>Find the nearest <em>meaningful</em> parent and the element's own stable attribute — that is usually all you need</li>
+    <li>If no stable attribute exists, the fix is asking a developer to add one — not writing a longer CSS selector</li>
+  </ul>
+
+</body>
+</html>
